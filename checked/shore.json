@@ -1,0 +1,49 @@
+{
+  "id": "shore",
+  "version": "1.0.0",
+  "name": {
+    "en": "Shore",
+    "ar": "الشاطئ"
+  },
+  "about": {
+    "en": "The colours of sand and of the sea, and drops of water for calls and for whoever comes and goes.",
+    "ar": "ألوان الرمل والبحر، وقطرات ماء للمكالمات ولمن يدخل أو يخرج."
+  },
+  "icon": "palette",
+  "author": "LANlah",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/shore",
+  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
+  "size": 234875,
+  "hash": "40a8122c7f24af32d969ac5c20235f2a2e8bc00484a21e898e36a1e24e48e2ce",
+  "needs": [],
+  "web": [],
+  "kinds": [
+    "colours",
+    "sounds"
+  ],
+  "has-code": false,
+  "is-pinned": true,
+  "unreadable": [],
+  "known-weaknesses": [],
+  "added": "2026-12-29T09:58:30+00:00",
+  "checked": "2026-12-29T09:58:30+00:00",
+  "trial": {
+    "plugin": "shore@ztqaqydc3mapbwyyd3qf4avo7za7eslb65eela6geudnbtonap7a",
+    "version": "1.0.0",
+    "faults": [],
+    "size": 234876,
+    "start": 9,
+    "worked": 0,
+    "memory": 0,
+    "calls": {},
+    "used": [],
+    "undeclared": [],
+    "unused": [],
+    "servers": [],
+    "drawn": {},
+    "voices": {},
+    "deeds": []
+  },
+  "issue": 2
+}
