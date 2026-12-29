@@ -1,0 +1,80 @@
+{
+  "id": "list",
+  "version": "1.0.0",
+  "name": {
+    "en": "Lists",
+    "ar": "قوائم"
+  },
+  "about": {
+    "en": "A list that everybody in the conversation can tick and add to, for shopping, chores or whatever is left to do.",
+    "ar": "قائمة يستطيع كل من في المحادثة التأشير عليها والإضافة إليها، للتسوق أو المهام أو أي شيء بقي إنجازه."
+  },
+  "icon": "list-checks",
+  "author": "LANlah",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/list",
+  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
+  "size": 42703,
+  "hash": "0c1e3fa1827fefdb3d2f447ea4d6405dd3119caf5ca87ea3dac96f3f4adf743c",
+  "needs": [
+    "write"
+  ],
+  "web": [],
+  "kinds": [
+    "button",
+    "command",
+    "panel",
+    "card"
+  ],
+  "has-code": true,
+  "is-pinned": true,
+  "unreadable": [],
+  "known-weaknesses": [],
+  "added": "2026-12-29T10:01:40+00:00",
+  "checked": "2026-12-29T10:01:40+00:00",
+  "trial": {
+    "plugin": "list@7xglze22umlawisshwcqi6qpn5s4wrpxu6dibhofiunpdp64ig7q",
+    "version": "1.0.0",
+    "faults": [],
+    "size": 42701,
+    "start": 46,
+    "worked": 0,
+    "memory": 1114112,
+    "calls": {
+      "messages.deal": 2,
+      "window.close": 2,
+      "window.language": 24,
+      "window.open": 2
+    },
+    "used": [
+      "write"
+    ],
+    "undeclared": [],
+    "unused": [],
+    "servers": [],
+    "drawn": {
+      "new": 4,
+      "the card list": 5
+    },
+    "voices": {},
+    "deeds": [
+      "opened the panel new",
+      "sent a card, and for all others: **Shopping**\n\n- [ ] milk\n- [ ] bread",
+      "opened the panel new",
+      "sent a card, and for all others: **something**\n\n- [ ] something",
+      "did something with a card",
+      "did something with a card",
+      "did something with a card",
+      "did something with a card",
+      "did something with a card",
+      "did something with a card",
+      "did something with a card",
+      "did something with a card",
+      "did something with a card",
+      "did something with a card",
+      "did something with a card",
+      "did something with a card"
+    ]
+  },
+  "issue": 4
+}
