@@ -1,21 +1,21 @@
 {
   "id": "noise-lab",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Noise lab",
     "ar": "مختبر الضجيج"
   },
   "about": {
-    "en": "Two more ways to remove noise from your voice, next to those of LANlah: RNNoise as it is, and a gentle one whose strength you choose.",
-    "ar": "طريقتان إضافيتان لإزالة الضجيج من صوتك: RNNoise كما هو، وأخرى لطيفة تختار أنت قوتها."
+    "en": "Two more ways to remove noise from your voice: the original RNNoise, and a gentle one with adjustable strength.",
+    "ar": "طريقتان إضافيتان لإزالة الضجيج من صوتك: RNNoise الأصلية، وأخرى لطيفة تضبط قوتها بنفسك."
   },
   "icon": "audio-lines",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/noise-lab",
-  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
-  "size": 245335,
-  "hash": "7153ba4479c6e269c552906a8833887150322e1144979558184d5df9df303cdf",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/noise-lab",
+  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
+  "size": 245314,
+  "hash": "32ab3388db1ba738bbbccc7d302d532ee29a77928f68c9a3bc2275dff67a0def",
   "needs": [
     "own-voice"
   ],
@@ -32,7 +32,7 @@
       "width": 1000,
       "height": 640,
       "about": {
-        "en": "Both stand next to what LANlah has already",
+        "en": "You'll find both next to LANlah's own",
         "ar": "تجدهما بجانب ما في LANlah أصلًا"
       }
     }
@@ -40,13 +40,13 @@
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:02:03+00:00",
-  "checked": "2026-12-29T12:30:30+00:00",
+  "checked": "2026-12-29T14:09:59+00:00",
   "trial": {
-    "plugin": "noise-lab@nicpczov2zrodgrcr7cvloocvoz62mumeuft2fszp7adv5s6wypq",
-    "version": "1.0.0",
+    "plugin": "noise-lab@l5ofo3dr6yudfb3zratyju62alfuqriskqyhfzakewumhitqnpoa",
+    "version": "1.0.1",
     "faults": [],
-    "size": 245331,
-    "start": 141,
+    "size": 245320,
+    "start": 238,
     "worked": 0,
     "memory": 1179648,
     "calls": {
@@ -65,14 +65,20 @@
       "strength": 1
     },
     "voices": {
-      "gentle": 0.005311036,
-      "rnnoise": 0.0052366224
+      "gentle": 0.009354662,
+      "rnnoise": 0.009273334
     },
     "deeds": []
   },
   "wants-more": [],
   "issue": 7,
   "versions": [
+    {
+      "version": "1.0.1",
+      "checked": "2026-12-29T14:09:59+00:00",
+      "size": 245314,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/noise-lab"
+    },
     {
       "version": "1.0.0",
       "checked": "2026-12-29T12:30:30+00:00",
