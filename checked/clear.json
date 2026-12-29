@@ -1,0 +1,49 @@
+{
+  "id": "clear",
+  "version": "1.0.0",
+  "name": {
+    "en": "Easy to read",
+    "ar": "سهل القراءة"
+  },
+  "about": {
+    "en": "Black on white, white on black, and letters that nobody mixes up. For weak eyes, bright sunlight and bad screens.",
+    "ar": "أسود على أبيض، وأبيض على أسود، وحروف لاتينية لا يختلط بعضها ببعض. للنظر الضعيف والشمس الساطعة والشاشات الرديئة."
+  },
+  "icon": "eye",
+  "author": "LANlah",
+  "license": "GPL-3.0-or-later AND OFL-1.1",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/clear",
+  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
+  "size": 196143,
+  "hash": "6e71ec71591e3556833f5848e513a639e4cdc9e860786afd87e14bd9dc35d0c9",
+  "needs": [],
+  "web": [],
+  "kinds": [
+    "colours",
+    "fonts"
+  ],
+  "has-code": false,
+  "is-pinned": true,
+  "unreadable": [],
+  "known-weaknesses": [],
+  "added": "2026-12-29T09:56:31+00:00",
+  "checked": "2026-12-29T09:56:31+00:00",
+  "trial": {
+    "plugin": "clear@tq353wymhjteacd7fk4xyilb4grdyxdlilzczohougbmc3rowcpa",
+    "version": "1.0.0",
+    "faults": [],
+    "size": 196145,
+    "start": 3,
+    "worked": 0,
+    "memory": 0,
+    "calls": {},
+    "used": [],
+    "undeclared": [],
+    "unused": [],
+    "servers": [],
+    "drawn": {},
+    "voices": {},
+    "deeds": []
+  },
+  "issue": 1
+}
