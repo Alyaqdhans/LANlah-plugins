@@ -1,0 +1,130 @@
+name: Publish
+
+# Whatever is new in this list, or has a new version, is built, tried and signed. Then everybody
+# gets the new list.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      plugins:
+        description: Look at these again in any case, for example "dice clear"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+
+jobs:
+  which:
+    name: What is new
+    runs-on: ubuntu-24.04
+    outputs:
+      plugins: ${{ steps.which.outputs.plugins }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover --start-directory tests
+      - id: which
+        env:
+          PLUGINS: ${{ inputs.plugins }}
+        run: |
+          read -ra names <<< "$PLUGINS"
+          python3 tools/which.py "${names[@]}" | tee --append "$GITHUB_OUTPUT"
+
+  plugin:
+    name: ${{ matrix.plugin }}
+    needs: which
+    if: needs.which.outputs.plugins != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        plugin: ${{ fromJSON(needs.which.outputs.plugins) }}
+    permissions:
+      contents: write
+      issues: write
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/one.yml
+    with:
+      plugin: ${{ matrix.plugin }}
+    secrets: inherit
+
+  # New weaknesses are found every day, also in what is listed already.
+  weaknesses:
+    name: Look for new weaknesses
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    outputs:
+      found: ${{ steps.scan.outputs.found }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/osv-scanner
+      - id: scan
+        run: |
+          python3 tools/check.py scan found.json
+          echo "found=$(cat found.json)" | tee --append "$GITHUB_OUTPUT"
+
+  list:
+    name: Make the list
+    needs: [which, plugin, weaknesses]
+    # One plugin that does not work any more is no reason to keep the others back.
+    if: ${{ !cancelled() && needs.which.result == 'success' }}
+    runs-on: ubuntu-24.04
+    environment:
+      name: list
+      deployment: false
+    permissions:
+      contents: write
+      issues: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: ./.github/actions/lanlah
+        with:
+          token: ${{ github.token }}
+      - if: needs.weaknesses.outputs.found != ''
+        env:
+          FOUND: ${{ needs.weaknesses.outputs.found }}
+        run: |
+          printf '%s' "$FOUND" > found.json
+          python3 tools/publish.py weaknesses found.json
+          tools/save.sh "Write down new weaknesses"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir site
+          python3 tools/publish.py stars stars.json
+          python3 tools/index.py site/index.json stars.json
+          cp tools/page.html site/index.html
+      - env:
+          LIST_KEY: ${{ secrets.LIST_KEY }}
+        run: tools/with-key.sh lanlah plugin sign site/index.json site/index.sig --data KEYS
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  deploy:
+    name: Give it to everybody
+    needs: list
+    if: ${{ !cancelled() && needs.list.result == 'success' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

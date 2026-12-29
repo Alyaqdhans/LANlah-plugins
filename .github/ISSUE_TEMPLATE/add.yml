@@ -1,0 +1,34 @@
+name: Add a plugin / إضافة إضافة
+description: You only say where its source is. Everything else happens by itself. / تكفي كتابة عنوان الشيفرة، والباقي يتم تلقائيًا.
+title: "Add a plugin"
+labels: [add]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GitHub builds your plugin from its public source, tries it and rates how safe it is. You get the answer right here within minutes, and then a person reads it. Please run `lanlah plugin try .` first, it tells you most of it on your own computer.
+
+        يبني GitHub إضافتك من شيفرتها المنشورة ويجرّبها ويقيّم أمانها. يصلك الجواب هنا خلال دقائق، ثم يقرؤها شخص. جرّب أولًا `lanlah plugin try .` على جهازك، فهو يخبرك بمعظم ذلك.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: "A public repository on GitHub, GitLab or Codeberg. / مستودع عام على GitHub أو GitLab أو Codeberg."
+      placeholder: https://github.com/you/dice
+    validations:
+      required: true
+  - type: input
+    id: folder
+    attributes:
+      label: Folder
+      description: "Where plugin.toml is, if it is not right at the top. / مكان plugin.toml إن لم يكن في المجلد الرئيسي."
+      placeholder: plugins/dice
+  - type: checkboxes
+    id: sure
+    attributes:
+      label: Before you send it
+      options:
+        - label: "I have made it, or I may give it to others under its licence. / أنا من صنعها، أو يحق لي نشرها وفق رخصتها."
+          required: true
+        - label: "It does nothing that its description does not say. / لا تفعل شيئًا لا يذكره وصفها."
+          required: true

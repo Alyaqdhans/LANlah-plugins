@@ -1,0 +1,43 @@
+name: Changes
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: changes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tools:
+    name: The tools of this list
+    runs-on: ubuntu-24.04
+    outputs:
+      plugins: ${{ steps.which.outputs.plugins }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m unittest discover --start-directory tests --verbose
+      - id: which
+        name: Which plugins this is about
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          names=$(git diff --name-only --diff-filter=AM "$BASE"...HEAD -- 'plugins/*.toml' | sed 's|plugins/||; s|\.toml$||' | jq --raw-input --slurp --compact-output 'split("\n") | map(select(. != ""))')
+          echo "plugins=$names" | tee --append "$GITHUB_OUTPUT"
+
+  check:
+    name: ${{ matrix.plugin }}
+    needs: tools
+    if: needs.tools.outputs.plugins != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: ${{ fromJSON(needs.tools.outputs.plugins) }}
+    uses: ./.github/workflows/check.yml
+    with:
+      plugin: ${{ matrix.plugin }}

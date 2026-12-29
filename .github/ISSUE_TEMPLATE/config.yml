@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to make a plugin / كيف تصنع إضافة
+    url: https://alyaqdhans.github.io/LANlah/make/your-first-plugin/
+    about: Everything about it, from the first line to this list. / كل شيء من أول سطر حتى هذه القائمة.
+  - name: I have a question / لدي سؤال
+    url: https://github.com/Alyaqdhans/LANlah/discussions
+    about: Ask in the discussions of LANlah. / اسأل في نقاشات LANlah.
+  - name: I found a security problem / وجدت مشكلة أمنية
+    url: https://github.com/Alyaqdhans/LANlah-plugins/security/advisories/new
+    about: Please report it in private, above all if a plugin harms people. / أبلغ عنها سرًا من فضلك، خاصة إن كانت إضافة تضر الناس.

@@ -1,0 +1,31 @@
+name: Languages
+description: Everything that plugins are written in
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        rustup toolchain install stable --profile minimal
+        rustup default stable
+        rustup target add wasm32-wasip2
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.14"
+    - shell: bash
+      run: pip install componentize-py==0.26.0
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version: "1.27"
+        cache: false
+    - shell: bash
+      env:
+        RELEASE: https://github.com/bytecodealliance/componentize-go/releases/download/v0.5.4
+        SUM: 51083f38c1a4b50887e6e53b94aa14fe3b55c3f18faaee0c47c7f136f7417486
+      run: |
+        curl --fail --silent --show-error --location --output go.tar.gz "$RELEASE/componentize-go-linux-amd64.tar.gz"
+        echo "$SUM  go.tar.gz" | sha256sum --check
+        tar --extract --file go.tar.gz --directory "$HOME/bin"

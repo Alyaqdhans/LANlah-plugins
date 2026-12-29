@@ -1,0 +1,89 @@
+name: Look at a plugin
+
+# Used by everything that needs an answer about a plugin.
+on:
+  workflow_call:
+    inputs:
+      plugin:
+        description: Its name in this list
+        type: string
+        required: true
+      ref:
+        description: Where this list is, if it is not the usual branch
+        type: string
+        default: ""
+    outputs:
+      sum:
+        description: Whether the result is the one that was made here
+        value: ${{ jobs.try.outputs.sum }}
+
+permissions:
+  contents: read
+
+env:
+  PLUGIN: ${{ inputs.plugin }}
+
+jobs:
+  # Runs whatever the source says. So this computer has no secrets and is thrown away, and all that
+  # leaves it is one file. The next one does not believe anything about it but its sum.
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      sum: ${{ steps.sum.outputs.sum }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/lanlah
+        with:
+          token: ${{ github.token }}
+      - uses: ./.github/actions/languages
+      - run: python3 tools/check.py build "$PLUGIN" out
+      - id: sum
+        run: echo "sum=$(sha256sum < "out/$PLUGIN.lanlah" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: built-${{ inputs.plugin }}
+          path: out/${{ inputs.plugin }}.lanlah
+          if-no-files-found: error
+          retention-days: 7
+
+  # Reads the source, but runs nothing of it. The plugin itself runs in the sandbox of LANlah.
+  try:
+    name: Try
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      sum: ${{ steps.sum.outputs.sum }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/lanlah
+        with:
+          token: ${{ github.token }}
+      - uses: ./.github/actions/osv-scanner
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: built-${{ inputs.plugin }}
+          path: out
+      - name: See that nobody else has put something there
+        env:
+          SUM: ${{ needs.build.outputs.sum }}
+        run: test "$(sha256sum < "out/$PLUGIN.lanlah" | cut -d ' ' -f 1)" = "$SUM"
+      - run: python3 tools/check.py try "$PLUGIN" out
+      - id: sum
+        run: echo "sum=$(cat "out/$PLUGIN.json" "out/$PLUGIN.lanlah" | sha256sum | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: checked-${{ inputs.plugin }}
+          path: |
+            out/${{ inputs.plugin }}.json
+            out/${{ inputs.plugin }}.lanlah
+          if-no-files-found: error
+          retention-days: 7

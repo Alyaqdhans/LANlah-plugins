@@ -1,0 +1,58 @@
+name: Publish a plugin
+
+on:
+  workflow_call:
+    inputs:
+      plugin:
+        description: Its name in this list
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Look at it
+    uses: ./.github/workflows/check.yml
+    with:
+      plugin: ${{ inputs.plugin }}
+
+  # Has the key of the list, so it never runs anything that somebody else has written.
+  sign:
+    name: Sign
+    needs: check
+    runs-on: ubuntu-24.04
+    environment:
+      name: list
+      deployment: false
+    permissions:
+      contents: write
+      issues: write
+      id-token: write
+      attestations: write
+    env:
+      PLUGIN: ${{ inputs.plugin }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: ./.github/actions/lanlah
+        with:
+          token: ${{ github.token }}
+      - uses: ./.github/actions/result
+        with:
+          plugin: ${{ inputs.plugin }}
+          sum: ${{ needs.check.outputs.sum }}
+      - name: Sign it
+        env:
+          LIST_KEY: ${{ secrets.LIST_KEY }}
+        run: tools/with-key.sh python3 tools/publish.py sign "$PLUGIN" checked-now signed KEYS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        if: hashFiles('signed/*.lanlah') != ''
+        with:
+          subject-path: signed/*.lanlah
+      - run: python3 tools/publish.py release "$PLUGIN" signed
+      - name: Write down what is known about it
+        run: tools/save.sh "List $PLUGIN $(jq --raw-output .version "checked/$PLUGIN.json")"

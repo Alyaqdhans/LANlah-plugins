@@ -1,0 +1,92 @@
+name: Add a plugin
+
+# Somebody has filled in the form. Nobody has to know Git for that: this makes the change to the
+# list, looks at the plugin and answers.
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: add-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  read:
+    name: Read the form
+    if: contains(github.event.issue.labels.*.name, 'add')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      plugin: ${{ steps.ask.outputs.plugin }}
+      branch: ${{ steps.ask.outputs.branch }}
+      change: ${{ steps.change.outputs.change }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: ask
+        env:
+          FORM: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ask.py
+      - id: change
+        if: steps.ask.outputs.plugin != ''
+        env:
+          PLUGIN: ${{ steps.ask.outputs.plugin }}
+          BRANCH: ${{ steps.ask.outputs.branch }}
+          NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create "$BRANCH"
+          git add "plugins/$PLUGIN.toml"
+          git commit --message "Add $PLUGIN (#$NUMBER)"
+          git push --force --set-upstream origin "$BRANCH"
+          change=$(gh pr list --head "$BRANCH" --json url --jq '.[0].url')
+          if [ -z "$change" ]; then
+            change=$(gh pr create --title "Add $PLUGIN" --body "Closes #$NUMBER" --head "$BRANCH" --base main)
+          fi
+          echo "change=$change" >> "$GITHUB_OUTPUT"
+
+  check:
+    name: Plugin
+    needs: read
+    if: needs.read.outputs.plugin != ''
+    uses: ./.github/workflows/check.yml
+    with:
+      plugin: ${{ needs.read.outputs.plugin }}
+      ref: ${{ needs.read.outputs.branch }}
+
+  answer:
+    name: Answer
+    needs: [read, check]
+    if: ${{ !cancelled() && needs.read.outputs.plugin != '' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.read.outputs.branch }}
+          persist-credentials: false
+      - uses: ./.github/actions/result
+        if: needs.check.result == 'success'
+        with:
+          plugin: ${{ needs.read.outputs.plugin }}
+          sum: ${{ needs.check.outputs.sum }}
+      - env:
+          PLUGIN: ${{ needs.read.outputs.plugin }}
+          CHANGE: ${{ needs.read.outputs.change }}
+          NUMBER: ${{ github.event.issue.number }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/publish.py answer "$PLUGIN" checked-now > answer.md
+          gh issue comment "$NUMBER" --body-file answer.md --edit-last --create-if-none
