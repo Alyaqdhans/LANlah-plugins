@@ -1,21 +1,21 @@
 {
   "id": "shore",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Shore",
     "ar": "الشاطئ"
   },
   "about": {
-    "en": "The colours of sand and of the sea, and drops of water for calls and for whoever comes and goes.",
-    "ar": "ألوان الرمل والبحر، وقطرات ماء للمكالمات ولمن يدخل أو يخرج."
+    "en": "The colours of sand and sea, and water drops as the sounds for calls.",
+    "ar": "ألوان الرمل والبحر، وصوت قطرات الماء للمكالمات."
   },
   "icon": "palette",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/shore",
-  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
-  "size": 234970,
-  "hash": "1160d1e03f0b303c39fafb0f1f7c4337ce45c02163680bbde038ace1e93f3b70",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/shore",
+  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
+  "size": 234943,
+  "hash": "ea6ff1b29e7f7196683a3f9fa66c23d2c68cd9dd3242fd71dac473ab2ffda5d0",
   "needs": [],
   "web": [],
   "kinds": [
@@ -31,8 +31,8 @@
       "width": 1000,
       "height": 640,
       "about": {
-        "en": "Sand, by day",
-        "ar": "رمل، نهارًا"
+        "en": "Sand in the light theme",
+        "ar": "رمل في الوضع الفاتح"
       }
     },
     {
@@ -40,8 +40,8 @@
       "width": 1000,
       "height": 640,
       "about": {
-        "en": "Sea, by night",
-        "ar": "بحر، ليلًا"
+        "en": "Sea in the dark theme",
+        "ar": "بحر في الوضع الداكن"
       }
     }
   ],
@@ -81,12 +81,12 @@
   ],
   "known-weaknesses": [],
   "added": "2026-12-29T10:02:36+00:00",
-  "checked": "2026-12-29T12:31:13+00:00",
+  "checked": "2026-12-29T14:11:23+00:00",
   "trial": {
-    "plugin": "shore@5647osqvjgnvavqxd637cj4pe7khrkoi6onfhmmqfiswndyugz2q",
-    "version": "1.0.0",
+    "plugin": "shore@hvvzylfqs3pec7ws7zfdbsgr3syhjfzuz6qoyvpr7ackjdo3ml4a",
+    "version": "1.0.1",
     "faults": [],
-    "size": 234965,
+    "size": 234945,
     "start": 9,
     "worked": 0,
     "memory": 0,
@@ -102,6 +102,12 @@
   "wants-more": [],
   "issue": 2,
   "versions": [
+    {
+      "version": "1.0.1",
+      "checked": "2026-12-29T14:11:23+00:00",
+      "size": 234943,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/shore"
+    },
     {
       "version": "1.0.0",
       "checked": "2026-12-29T12:31:13+00:00",
