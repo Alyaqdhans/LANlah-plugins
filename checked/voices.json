@@ -1,21 +1,21 @@
 {
   "id": "voices",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
-    "en": "Voices",
-    "ar": "أصوات"
+    "en": "Voice changer",
+    "ar": "مغيّر الصوت"
   },
   "about": {
-    "en": "Makes you sound like somebody or something else: deeper, higher, a robot, an old radio, or in a large hall.",
-    "ar": "يجعلك تبدو كشخص آخر أو شيء آخر: أعمق أو أعلى أو روبوتًا أو مذياعًا قديمًا أو في قاعة كبيرة."
+    "en": "Changes how you sound: deeper, higher, like a robot, like an old radio, or like you're in a large hall.",
+    "ar": "يغيّر صوتك: أعمق أو أحدّ، أو كروبوت، أو كمذياع قديم، أو كأنك في قاعة كبيرة."
   },
   "icon": "mic",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/fef63437d6e6174dc09abc5231702c65d8f3e6e1/plugins/voices",
-  "commit": "fef63437d6e6174dc09abc5231702c65d8f3e6e1",
-  "size": 36866,
-  "hash": "a39abe835e9b65c112d26dd1f6b0b9d4561848588cfd4bf04fa6c4d40a22d842",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/voices",
+  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
+  "size": 36833,
+  "hash": "f75c0abd9671f296971b35f449927a99ea36c31b4ff19a1632ef421074fb3ec1",
   "needs": [
     "own-voice"
   ],
@@ -32,20 +32,20 @@
       "width": 1000,
       "height": 640,
       "about": {
-        "en": "Choose one, and try it with your microphone",
-        "ar": "اختر واحدًا وجرّبه بالميكروفون"
+        "en": "Choose an effect and try it with your microphone",
+        "ar": "اختر مؤثرًا وجرّبه بالميكروفون"
       }
     }
   ],
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:03:54+00:00",
-  "checked": "2026-12-29T12:33:25+00:00",
+  "checked": "2026-12-29T14:12:17+00:00",
   "trial": {
-    "plugin": "voices@xalo5zm4tmgv6ne2m27aifjmj2nywx4sl6ga7mygj7n36gnork7q",
-    "version": "1.0.0",
+    "plugin": "voices@ueo6fhjd6idqtjrthqt73g5mpbktlnzjlbay5vi476to3fasq5na",
+    "version": "1.0.1",
     "faults": [],
-    "size": 36865,
+    "size": 36834,
     "start": 2,
     "worked": 0,
     "memory": 0,
@@ -58,17 +58,23 @@
     "servers": [],
     "drawn": {},
     "voices": {
-      "deep": 0.0011357676,
-      "hall": 0.0004955875,
-      "high": 0.0011560025,
-      "radio": 0.001201852,
-      "robot": 0.0006377465
+      "deep": 0.001138032,
+      "hall": 0.000441075,
+      "high": 0.0011917665,
+      "radio": 0.0012949985,
+      "robot": 0.000696126
     },
     "deeds": []
   },
   "wants-more": [],
   "issue": 9,
   "versions": [
+    {
+      "version": "1.0.1",
+      "checked": "2026-12-29T14:12:17+00:00",
+      "size": 36833,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/voices"
+    },
     {
       "version": "1.0.0",
       "checked": "2026-12-29T12:33:25+00:00",
