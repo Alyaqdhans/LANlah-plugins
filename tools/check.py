@@ -130,6 +130,9 @@ def build(name, out):
             if (folder / how["code"]).exists():
                 raise Refused(f"{how['code']} is in the source already. Take it out, so that it is really made from "
                               "the rest")
+            if (folder / "Cargo.toml").is_file() and shutil.which("rustup"):
+                # A source can ask for a version of Rust that was not here yet.
+                run("rustup", "target", "add", "wasm32-wasip2", cwd=folder)
             run(LANLAH, "plugin", "build", folder, "--data", keys)
         run(LANLAH, "plugin", "pack", folder, out / f"{name}.lanlah", "--data", keys)
 
