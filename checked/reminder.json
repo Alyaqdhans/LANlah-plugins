@@ -1,21 +1,21 @@
 {
   "id": "reminder",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Reminder",
     "ar": "تذكير"
   },
   "about": {
-    "en": "Tells you something later, even if LANlah was closed in between.",
-    "ar": "يذكّرك بشيء لاحقًا، حتى لو أُغلق LANlah في هذه الأثناء."
+    "en": "Reminds you of something later, even if you close LANlah in the meantime.",
+    "ar": "يذكّرك بشيء لاحقًا، حتى لو أغلقت LANlah في هذه الأثناء."
   },
   "icon": "alarm-clock",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/reminder",
-  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
-  "size": 43767,
-  "hash": "e902043ad8c51635c1dc247b9e0633e6645e0ff6e42b61fffbd5036a326090b3",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/reminder",
+  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
+  "size": 43760,
+  "hash": "16d5ed2a4694fdd85d46797cdd55597f346f5e3f3e8cd9d5743d1e4d69e5ad33",
   "needs": [
     "notify"
   ],
@@ -34,21 +34,21 @@
       "width": 1000,
       "height": 640,
       "about": {
-        "en": "What it will remind you of",
-        "ar": "ما ستذكّرك به"
+        "en": "Your upcoming reminders",
+        "ar": "تذكيراتك القادمة"
       }
     }
   ],
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:01:16+00:00",
-  "checked": "2026-12-29T12:30:17+00:00",
+  "checked": "2026-12-29T14:09:38+00:00",
   "trial": {
-    "plugin": "reminder@zq37jfielq6lufgcwigrpw25zjhl7cprumwr2bnsp473pe2x26hq",
-    "version": "1.0.0",
+    "plugin": "reminder@7fknlcpcuuo5vbzo5oicyhdyvmngwop24klczw4taqprcuyeirdq",
+    "version": "1.0.1",
     "faults": [],
-    "size": 43768,
-    "start": 223,
+    "size": 43758,
+    "start": 230,
     "worked": 0,
     "memory": 1114112,
     "calls": {
@@ -74,15 +74,21 @@
     "voices": {},
     "deeds": [
       "opened the panel list",
-      "said: You will hear from me in 20m",
-      "said: You will hear from me in 1h 0m",
+      "said: I'll remind you in 20m",
+      "said: I'll remind you in 1h 0m",
       "notified: Reminder: tea",
-      "notified: Reminder: A message that you wanted to come back to"
+      "notified: Reminder: A message you wanted to come back to"
     ]
   },
   "wants-more": [],
   "issue": 3,
   "versions": [
+    {
+      "version": "1.0.1",
+      "checked": "2026-12-29T14:09:38+00:00",
+      "size": 43760,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/reminder"
+    },
     {
       "version": "1.0.0",
       "checked": "2026-12-29T12:30:17+00:00",
