@@ -1,0 +1,73 @@
+{
+  "id": "dice",
+  "version": "1.0.0",
+  "name": {
+    "en": "Dice",
+    "ar": "نرد"
+  },
+  "about": {
+    "en": "Rolls dice for everybody to see. Others can roll along with one press.",
+    "ar": "ارمِ النرد أمام الجميع، ويمكن للآخرين الرمي معك بضغطة واحدة."
+  },
+  "icon": "dices",
+  "author": "LANlah",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/dice",
+  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
+  "size": 47780,
+  "hash": "3cd9608f6117df8a7ded4cb0dae711a0aab233f6c6f020e310bb8ddb9037aa17",
+  "needs": [
+    "write"
+  ],
+  "web": [],
+  "kinds": [
+    "button",
+    "command",
+    "panel",
+    "card"
+  ],
+  "has-code": true,
+  "is-pinned": true,
+  "unreadable": [],
+  "known-weaknesses": [],
+  "added": "2026-12-29T10:01:49+00:00",
+  "checked": "2026-12-29T10:01:49+00:00",
+  "trial": {
+    "plugin": "dice@5d5cs4wl6wr4xn75zlmxhhjd7ukbe4okhkny35l6baoxloixxv4a",
+    "version": "1.0.0",
+    "faults": [],
+    "size": 47781,
+    "start": 45,
+    "worked": 1,
+    "memory": 1114112,
+    "calls": {
+      "clock.now": 8,
+      "keep.get": 1,
+      "keep.set": 7,
+      "messages.deal": 2,
+      "window.close": 1,
+      "window.language": 16,
+      "window.open": 2
+    },
+    "used": [
+      "write"
+    ],
+    "undeclared": [],
+    "unused": [],
+    "servers": [],
+    "drawn": {
+      "cup": 6,
+      "the card roll": 4
+    },
+    "voices": {},
+    "deeds": [
+      "opened the panel cup",
+      "sent a card, and for all others: 🎲 2d6: 3 + 4 = 7",
+      "opened the panel cup",
+      "sent a card, and for all others: 🎲 2d4: 2 + 4 = 6",
+      "did something with a card",
+      "did something with a card"
+    ]
+  },
+  "issue": 6
+}
