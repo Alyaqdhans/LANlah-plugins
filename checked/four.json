@@ -1,0 +1,64 @@
+{
+  "id": "four",
+  "version": "1.0.0",
+  "name": {
+    "en": "Four in a row",
+    "ar": "أربعة في صف"
+  },
+  "about": {
+    "en": "A game for two in any conversation. Whoever answers first plays, and everybody else watches.",
+    "ar": "لعبة لشخصين في أي محادثة. من يردّ أولًا يلعب، والبقية يشاهدون."
+  },
+  "icon": "grid-3x3",
+  "author": "LANlah",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/four",
+  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
+  "size": 33897,
+  "hash": "98e173d84cc3ced1a0b0ea3b45d6189bde4d9a76c7594d822249f2a280543718",
+  "needs": [
+    "write"
+  ],
+  "web": [],
+  "kinds": [
+    "button",
+    "command",
+    "card"
+  ],
+  "has-code": true,
+  "is-pinned": true,
+  "unreadable": [],
+  "known-weaknesses": [],
+  "added": "2026-12-29T10:01:43+00:00",
+  "checked": "2026-12-29T10:01:43+00:00",
+  "trial": {
+    "plugin": "four@mdk4pegkeqlu7fdpn57podieck3kkx2thswoe7l4yuctnqzbfy5a",
+    "version": "1.0.0",
+    "faults": [],
+    "size": 33896,
+    "start": 43,
+    "worked": 0,
+    "memory": 1114112,
+    "calls": {
+      "messages.deal": 2,
+      "window.language": 10
+    },
+    "used": [
+      "write"
+    ],
+    "undeclared": [],
+    "unused": [],
+    "servers": [],
+    "drawn": {
+      "the card game": 8
+    },
+    "voices": {},
+    "deeds": [
+      "sent a card, and for all others: 🔴 Who plays four in a row with me?",
+      "sent a card, and for all others: 🔴 Who plays four in a row with me?",
+      "did something with a card",
+      "did something with a card"
+    ]
+  },
+  "issue": 5
+}
