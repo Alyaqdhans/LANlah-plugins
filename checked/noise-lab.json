@@ -12,10 +12,10 @@
   "icon": "audio-lines",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/noise-lab",
-  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
-  "size": 245270,
-  "hash": "626463b06a0624098daca430b25339c98c15b135dc217f10de44224db29da9c0",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/noise-lab",
+  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
+  "size": 245335,
+  "hash": "7153ba4479c6e269c552906a8833887150322e1144979558184d5df9df303cdf",
   "needs": [
     "own-voice"
   ],
@@ -26,15 +26,27 @@
   "has-code": true,
   "is-pinned": true,
   "unreadable": [],
+  "pictures": [
+    {
+      "file": "noise-lab-1.webp",
+      "width": 1000,
+      "height": 640,
+      "about": {
+        "en": "Both stand next to what LANlah has already",
+        "ar": "تجدهما بجانب ما في LANlah أصلًا"
+      }
+    }
+  ],
+  "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:02:03+00:00",
-  "checked": "2026-12-29T10:02:03+00:00",
+  "checked": "2026-12-29T12:30:30+00:00",
   "trial": {
-    "plugin": "noise-lab@sljrubrnlzixrsuefa5zhdglpyhwec33y3wfcn7euymovxltdyzq",
+    "plugin": "noise-lab@nicpczov2zrodgrcr7cvloocvoz62mumeuft2fszp7adv5s6wypq",
     "version": "1.0.0",
     "faults": [],
-    "size": 245271,
-    "start": 230,
+    "size": 245331,
+    "start": 141,
     "worked": 0,
     "memory": 1179648,
     "calls": {
@@ -53,10 +65,19 @@
       "strength": 1
     },
     "voices": {
-      "gentle": 0.00939738,
-      "rnnoise": 0.009278461
+      "gentle": 0.005311036,
+      "rnnoise": 0.0052366224
     },
     "deeds": []
   },
-  "issue": 7
+  "wants-more": [],
+  "issue": 7,
+  "versions": [
+    {
+      "version": "1.0.0",
+      "checked": "2026-12-29T12:30:30+00:00",
+      "size": 245335,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/noise-lab"
+    }
+  ]
 }
