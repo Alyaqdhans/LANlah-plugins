@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -11,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import ask
 import check
 import index
+import publish
 import rate
 import which
 
@@ -152,17 +155,40 @@ class Asking(unittest.TestCase):
 
     def test_addresses_are_understood_however_they_are_copied(self):
         plain = ("https://github.com/you/dice", ".", None)
-        for source in ["https://github.com/you/dice", "https://github.com/you/dice/", "https://github.com/you/dice.git"]:
+        for source in ["https://github.com/you/dice", "https://github.com/you/dice/", "https://github.com/you/dice.git",
+                       "github.com/you/dice", "http://www.github.com/you/dice"]:
             self.assertEqual(ask.understand(self.form(source)), plain)
         deep = ask.understand(self.form("https://github.com/you/all/tree/main/plugins/dice"))
         self.assertEqual(deep, ("https://github.com/you/all", "plugins/dice", "main"))
         self.assertEqual(ask.understand(self.form("https://codeberg.org/you/dice", "/a/b/")),
                          ("https://codeberg.org/you/dice", "a/b", None))
-        for source, folder in [("", ""), ("http://github.com/you/dice", ""), ("https://example.org/you/dice", ""),
+        for source, folder in [("", ""), ("git@github.com:you/dice", ""), ("https://example.org/you/dice", ""),
                                ("https://github.com/you/dice", "../other"), ("https://github.com/you", ""),
                                ("https://github.com/you/dice;rm -rf /", "$(id)")]:
             with self.assertRaises(check.Refused, msg=f"{source} {folder}"):
                 ask.understand(self.form(source, folder))
+
+
+class Answering(unittest.TestCase):
+    def answer(self, **why):
+        about = {"CHANGE": "", "RUN": "https://example.org/run", **why}
+        with unittest.mock.patch.dict("os.environ", about), tempfile.TemporaryDirectory() as place, \
+                contextlib.redirect_stdout(io.StringIO()) as said:
+            publish.answer("dice", place)
+        return said.getvalue()
+
+    def test_the_answer_says_why(self):
+        self.assertIn("`dice` does not work here yet. [This page](https://example.org/run) says why.", self.answer())
+        # A plugin has a say in some of the reasons, so they stay quotes.
+        said = self.answer(WHY="there is no `x`\n![](https://bad.example)")
+        self.assertIn("`dice` cannot be added yet: `there is no 'x' ![](https://bad.example)`\n", said)
+
+    def test_a_reason_is_one_line(self):
+        with tempfile.TemporaryDirectory() as place:
+            outputs = Path(place) / "outputs"
+            with unittest.mock.patch.dict("os.environ", {"GITHUB_OUTPUT": str(outputs)}):
+                check.hand_on(check.Refused("one\r\nsum=2\u2028three"))
+            self.assertEqual(outputs.read_text(encoding="utf-8"), "why=one sum=2 three\n")
 
 
 class Listing(unittest.TestCase):

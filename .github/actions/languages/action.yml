@@ -29,3 +29,5 @@ runs:
         curl --fail --silent --show-error --location --output go.tar.gz "$RELEASE/componentize-go-linux-amd64.tar.gz"
         echo "$SUM  go.tar.gz" | sha256sum --check
         tar --extract --file go.tar.gz --directory "$HOME/bin"
+        # The archive does not say that it can be run.
+        chmod +x "$HOME/bin/componentize-go"

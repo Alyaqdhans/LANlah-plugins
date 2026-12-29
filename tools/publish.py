@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from check import HERE, LANLAH, report, request
+from check import HERE, LANLAH, quote, report, request
 
 LIST = "https://github.com/Alyaqdhans/LANlah-plugins"
 SITE = "https://alyaqdhans.github.io/LANlah"
@@ -128,8 +128,12 @@ def stars(path):
 def answer(name, out):
     entry, change, run = load(Path(out) / f"{name}.json"), os.environ["CHANGE"], os.environ["RUN"]
     if not entry:
-        print(f"`{name}` does not work here yet. [This page]({run}) says why. Correct it, and edit the form above "
-              f"to let somebody look again. `lanlah plugin try .` tells you most of it on your own computer.")
+        why = os.environ.get("WHY", "")
+        print(f"`{name}` cannot be added yet: {quote(why)}\n" if why else
+              f"`{name}` does not work here yet. [This page]({run}) says why.\n")
+        print("Once you have corrected that in your repository, close this and open it again. Then somebody looks "
+              "once more. `lanlah plugin try .` tells you most of it on your own computer"
+              + (f", and [this page]({run}) says what has happened here." if why else "."))
         return
     print(f"Thank you! This is what came of looking at `{name}`:\n\n{report(entry, request(name))}\n\n"
           f"Now a person reads it: {change}. As soon as they agree, it is in the list.")

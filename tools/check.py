@@ -262,7 +262,8 @@ def attempt(name, out):
         licences = [path for path in [*folder.iterdir(), *whole.iterdir()]
                     if path.name.upper().startswith(("LICEN", "COPYING"))]
         if not licences:
-            raise Refused("there is no file with the licence")
+            raise Refused("there is no file with the licence. Put one next to plugin.toml or at the top of the "
+                          "repository, and call it LICENSE")
         tried = subprocess.run([LANLAH, "plugin", "try", "json", str(package)],
                                encoding="utf-8", capture_output=True, check=False)
         try:
@@ -347,6 +348,14 @@ def tell(name, text):
             file.write(f"### {name}\n\n{text}\n\n")
 
 
+def hand_on(why):
+    """Gives the reason to whoever answers."""
+    outputs = os.environ.get("GITHUB_OUTPUT")
+    if outputs:
+        with open(outputs, "a", encoding="utf-8") as file:
+            file.write(f"why={' '.join(str(why).split())[:500]}\n")
+
+
 def report(entry, plugin):
     from rate import rate
 
@@ -379,6 +388,7 @@ def main():
     except Refused as why:
         out.mkdir(parents=True, exist_ok=True)
         tell(name, f"This cannot be added yet: {why}")
+        hand_on(why)
         print(f"::error::{name}: {' '.join(str(why).split())}")
         sys.exit(1)
     except subprocess.CalledProcessError as error:

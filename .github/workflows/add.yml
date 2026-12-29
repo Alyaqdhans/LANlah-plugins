@@ -84,6 +84,7 @@ jobs:
       - env:
           PLUGIN: ${{ needs.read.outputs.plugin }}
           CHANGE: ${{ needs.read.outputs.change }}
+          WHY: ${{ needs.check.outputs.why }}
           NUMBER: ${{ github.event.issue.number }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GH_TOKEN: ${{ github.token }}

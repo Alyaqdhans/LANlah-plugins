@@ -30,8 +30,8 @@ def understand(form):
     if not source:
         raise Refused("The address of the source is missing.")
     # People copy whatever stands in their browser.
-    address = re.fullmatch(r"(https://(?:github\.com|gitlab\.com|codeberg\.org)/[\w.-]+/[\w.-]+?)(?:\.git)?/?"
-                           r"(?:(?:/-)?/(?:tree|src/branch)/([\w./-]+?))?/?", source[0])
+    address = re.fullmatch(r"(?:https?://)?(?:www\.)?((?:github\.com|gitlab\.com|codeberg\.org)/[\w.-]+/[\w.-]+?)"
+                           r"(?:\.git)?/?(?:(?:/-)?/(?:tree|src/branch)/([\w./-]+?))?/?", source[0])
     if not address:
         raise Refused("The source has to be the address of a public repository on GitHub, GitLab or Codeberg, "
                       "such as https://github.com/you/dice")
@@ -43,7 +43,7 @@ def understand(form):
             folder = inside.strip("/")
     if folder != "." and not re.fullmatch(r"[\w][\w ./-]*", folder) or ".." in Path(folder).parts:
         raise Refused("The folder has to be a path inside of the repository, such as plugins/dice")
-    return address.group(1), folder, branch
+    return "https://" + address.group(1), folder, branch
 
 
 def add(form):
