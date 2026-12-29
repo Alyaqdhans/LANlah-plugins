@@ -1,9 +1,9 @@
 name: LANlah
-description: Gets the program that packs, tries and signs plugins
+description: Downloads LANlah, which packs, tests and signs plugins
 
 inputs:
   token:
-    description: Reads releases
+    description: A token that can read releases
     required: true
 
 runs:

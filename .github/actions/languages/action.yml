@@ -1,5 +1,5 @@
 name: Languages
-description: Everything that plugins are written in
+description: Installs the languages that plugins are written in
 
 runs:
   using: composite

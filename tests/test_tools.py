@@ -83,7 +83,7 @@ class Finding(unittest.TestCase):
         self.assertIsNone(self.why("b", "1.1.0", waits=waits))
         self.assertIsNone(self.why("c", "1.1.0", waits=waits))
         self.assertEqual(self.why("c", "1.2.0", waits=waits), "1.2.0 comes after 1.1.0")
-        self.assertEqual(self.why("c", "1.1.0", read=["1.1.0"], waits=waits), "somebody has read 1.1.0")
+        self.assertEqual(self.why("c", "1.1.0", read=["1.1.0"], waits=waits), "1.1.0 was reviewed")
 
 
 class Looking(unittest.TestCase):
@@ -196,10 +196,10 @@ class Answering(unittest.TestCase):
         return said.getvalue()
 
     def test_the_answer_says_why(self):
-        self.assertIn("`dice` does not work here yet. [This page](https://example.org/run) says why.", self.answer())
+        self.assertIn("`dice` doesn't work here yet. [The log](https://example.org/run) says why.", self.answer())
         # A plugin has a say in some of the reasons, so they stay quotes.
         said = self.answer(WHY="there is no `x`\n![](https://bad.example)")
-        self.assertIn("`dice` cannot be added yet: `there is no 'x' ![](https://bad.example)`\n", said)
+        self.assertIn("`dice` can't be added yet: `there is no 'x' ![](https://bad.example)`\n", said)
 
     def test_a_reason_is_one_line(self):
         with tempfile.TemporaryDirectory() as place:

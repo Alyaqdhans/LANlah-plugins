@@ -1,7 +1,7 @@
-# What nobody should have. LANlah stops these plugins wherever they are and says why, and passes
-# that on to people nearby. There is nothing in here so far.
+# Plugins that nobody should use. LANlah stops them on every computer and says why, and passes this
+# list on to people on the same network. There is nothing in here so far.
 #
 # [[plugin]]
-# id = "bad"                     # or "bad@key-of-its-author" if it never was in this list
-# versions = ["1.0.1"]           # all of them without this
+# id = "bad"                     # or "bad@key-of-its-author" if it was never in this list
+# versions = ["1.0.1"]           # leave this out for all versions
 # why = { en = "It sends your messages away", ar = "ترسل رسائلك إلى الخارج" }

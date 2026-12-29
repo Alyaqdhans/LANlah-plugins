@@ -1,5 +1,5 @@
 name: Report a plugin / الإبلاغ عن إضافة
-description: It does something it should not, or it does not work. / تفعل ما لا ينبغي، أو لا تعمل.
+description: It does something it shouldn't, or it doesn't work. / تفعل ما لا ينبغي، أو لا تعمل.
 title: "Report"
 labels: [report]
 body:
@@ -16,10 +16,10 @@ body:
     attributes:
       label: What is wrong
       options:
-        - "It does something bad / تفعل شيئًا ضارًا"
-        - "It does something that it does not say / تفعل شيئًا لا تذكره"
-        - "It does not work / لا تعمل"
-        - "It belongs to somebody else / هي ملك لشخص آخر"
+        - "It does something harmful / تفعل شيئًا ضارًا"
+        - "It does something it doesn't mention / تفعل شيئًا لا تذكره"
+        - "It doesn't work / لا تعمل"
+        - "It copies someone else's work / تنسخ عمل شخص آخر"
         - "Something else / شيء آخر"
     validations:
       required: true
@@ -27,12 +27,12 @@ body:
     id: what
     attributes:
       label: What happens
-      description: "English and Arabic are both fine. Leave out everything private. / بالعربية أو الإنجليزية، ودون أي شيء خاص."
+      description: "In English or Arabic. Please leave out anything private. / بالعربية أو الإنجليزية، ودون ذكر أي شيء خاص."
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: Version
-      description: "LANlah shows it in the row of the plugin. / يعرضه LANlah في سطر الإضافة."
+      description: "You can see it next to the plugin in LANlah. / تجده بجانب الإضافة في LANlah."
       placeholder: 1.0.0

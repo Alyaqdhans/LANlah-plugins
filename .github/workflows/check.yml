@@ -1,23 +1,23 @@
-name: Look at a plugin
+name: Check a plugin
 
 # Used by everything that needs an answer about a plugin.
 on:
   workflow_call:
     inputs:
       plugin:
-        description: Its name in this list
+        description: The name of the plugin in this list
         type: string
         required: true
       ref:
-        description: Where this list is, if it is not the usual branch
+        description: The branch to use, if it is not the usual one
         type: string
         default: ""
     outputs:
       sum:
-        description: Whether the result is the one that was made here
+        description: The hash of the result
         value: ${{ jobs.try.outputs.sum }}
       why:
-        description: Why it cannot be added, if somebody has to correct something
+        description: Why the plugin can't be added, if something has to be fixed
         value: ${{ jobs.build.outputs.why || jobs.try.outputs.why }}
 
 permissions:
@@ -58,7 +58,7 @@ jobs:
 
   # Reads the source, but runs nothing of it. The plugin itself runs in the sandbox of LANlah.
   try:
-    name: Try
+    name: Test
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -78,7 +78,7 @@ jobs:
         with:
           name: built-${{ inputs.plugin }}
           path: out
-      - name: See that nobody else has put something there
+      - name: Compare the hash with that of the build
         env:
           SUM: ${{ needs.build.outputs.sum }}
         run: test "$(sha256sum < "out/$PLUGIN.lanlah" | cut -d ' ' -f 1)" = "$SUM"

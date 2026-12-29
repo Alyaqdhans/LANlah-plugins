@@ -28,12 +28,12 @@ def understand(form):
     said = answers(form)
     source = said.get("source", "").split()
     if not source:
-        raise Refused("The address of the source is missing.")
+        raise Refused("The address of the source code is missing.")
     # People copy whatever stands in their browser.
     address = re.fullmatch(r"(?:https?://)?(?:www\.)?((?:github\.com|gitlab\.com|codeberg\.org)/[\w.-]+/[\w.-]+?)"
                            r"(?:\.git)?/?(?:(?:/-)?/(?:tree|src/branch)/([\w./-]+?))?/?", source[0])
     if not address:
-        raise Refused("The source has to be the address of a public repository on GitHub, GitLab or Codeberg, "
+        raise Refused("The source has to be a public repository on GitHub, GitLab or Codeberg, "
                       "such as https://github.com/you/dice")
     folder = said.get("folder", "").strip().strip("/") or "."
     branch = None
@@ -42,7 +42,7 @@ def understand(form):
         if folder == "." and inside:
             folder = inside.strip("/")
     if folder != "." and not re.fullmatch(r"[\w][\w ./-]*", folder) or ".." in Path(folder).parts:
-        raise Refused("The folder has to be a path inside of the repository, such as plugins/dice")
+        raise Refused("The folder has to be a path inside the repository, such as plugins/dice")
     return "https://" + address.group(1), folder, branch
 
 
@@ -63,21 +63,21 @@ def add(form):
             about = manifest(inside)
             name, version = str(about.get("id", "")), str(about.get("version", ""))
         except tomllib.TOMLDecodeError as error:
-            raise Refused(f"plugin.toml cannot be read: {error}") from error
+            raise Refused(f"plugin.toml has a mistake in it: {error}") from error
     if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?", name):
-        raise Refused("`id` in plugin.toml has to consist of small letters, digits and hyphens, up to 40")
+        raise Refused("`id` in plugin.toml can only have lowercase letters, digits and hyphens, and up to 40 of them")
     if numbers(version) == (-1,):
-        raise Refused("`version` in plugin.toml has to consist of three numbers, such as 1.0.0")
+        raise Refused("`version` in plugin.toml needs three numbers, such as 1.0.0")
     path = HERE / "plugins" / f"{name}.toml"
     if path.is_file():
         known = tomllib.loads(path.read_text(encoding="utf-8"))
         if known["source"] != source:
-            raise Refused(f"There is another plugin with the name `{name}` already. Please choose another `id`.")
-        raise Refused(f"`{name}` is in the list already. New versions are found by themselves within six hours.")
+            raise Refused(f"There's already another plugin called `{name}`. Please choose a different `id`.")
+        raise Refused(f"`{name}` is already in the list. New versions are picked up automatically within six hours.")
     lines = [f"source = {json.dumps(source)}", f"folder = {json.dumps(folder)}"]
     if "branch" in plugin:
         lines.append(f"branch = {json.dumps(plugin['branch'])}")
-    lines += ["", "# Whoever has read the source at exactly this commit takes the # away.",
+    lines += ["", "# Reviewed the source at exactly this commit? Then remove the # below.",
               "# [read]", f'# "{version}" = "{commit}"']
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return name
@@ -87,7 +87,7 @@ def main():
     try:
         name = add(os.environ["FORM"])
     except Refused as why:
-        text = f"{why}\n\nCorrect the form above, and somebody looks again within minutes.\n"
+        text = f"{why}\n\nPlease correct the form above. It will be checked again within minutes.\n"
         subprocess.run(["gh", "issue", "comment", os.environ["NUMBER"], "--body-file", "-", "--edit-last",
                         "--create-if-none"], input=text, encoding="utf-8", check=True)
         print(f"::notice::{why}")

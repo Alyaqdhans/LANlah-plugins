@@ -1,12 +1,12 @@
 name: Result
-description: Gets what came of looking at a plugin, and sees that it is really that
+description: Downloads the result of a check and compares its hash
 
 inputs:
   plugin:
-    description: Its name
+    description: The name of the plugin
     required: true
   sum:
-    description: What the step before has said about it
+    description: The hash that the check returned
     required: true
 
 runs:

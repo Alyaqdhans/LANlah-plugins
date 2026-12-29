@@ -55,7 +55,7 @@ jobs:
           echo "change=$change" >> "$GITHUB_OUTPUT"
 
   check:
-    name: Plugin
+    name: Check
     needs: read
     if: needs.read.outputs.plugin != ''
     uses: ./.github/workflows/check.yml

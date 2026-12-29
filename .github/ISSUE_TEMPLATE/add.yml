@@ -1,14 +1,14 @@
-name: Add a plugin / إضافة إضافة
-description: You only say where its source is. Everything else happens by itself. / تكفي كتابة عنوان الشيفرة، والباقي يتم تلقائيًا.
+name: Add a plugin / انشر إضافتك
+description: Just enter the address of the source code. The rest is automatic. / أدخل عنوان الشيفرة فقط، والباقي تلقائي.
 title: "Add a plugin"
 labels: [add]
 body:
   - type: markdown
     attributes:
       value: |
-        GitHub builds your plugin from its public source, tries it and rates how safe it is. You get the answer right here within minutes, and then a person reads it. Please run `lanlah plugin try .` first, it tells you most of it on your own computer.
+        GitHub builds your plugin from its public source, tests it and gives it a safety score. You get the result right here within minutes, and then a person reviews the code. Please run `lanlah plugin try .` first. It finds most problems on your own computer.
 
-        يبني GitHub إضافتك من شيفرتها المنشورة ويجرّبها ويقيّم أمانها. يصلك الجواب هنا خلال دقائق، ثم يقرؤها شخص. جرّب أولًا `lanlah plugin try .` على جهازك، فهو يخبرك بمعظم ذلك.
+        يبني GitHub إضافتك من شيفرتها المنشورة ويختبرها ويعطيها درجة أمان. تصلك النتيجة هنا خلال دقائق، ثم يراجع شخص الشيفرة. نفّذ أولًا `lanlah plugin try .` على جهازك، فهو يكشف معظم المشكلات.
   - type: input
     id: source
     attributes:
@@ -21,14 +21,14 @@ body:
     id: folder
     attributes:
       label: Folder
-      description: "Where plugin.toml is, if it is not right at the top. / مكان plugin.toml إن لم يكن في المجلد الرئيسي."
+      description: "The folder with plugin.toml, if it isn't at the top of the repository. / المجلد الذي فيه plugin.toml إن لم يكن في أعلى المستودع."
       placeholder: plugins/dice
   - type: checkboxes
     id: sure
     attributes:
       label: Before you send it
       options:
-        - label: "I have made it, or I may give it to others under its licence. / أنا من صنعها، أو يحق لي نشرها وفق رخصتها."
+        - label: "I made this plugin, or its licence allows me to share it. / صنعتُ هذه الإضافة بنفسي، أو تسمح لي رخصتها بنشرها."
           required: true
-        - label: "It does nothing that its description does not say. / لا تفعل شيئًا لا يذكره وصفها."
+        - label: "The description mentions everything it does. / يذكر الوصف كل ما تفعله."
           required: true

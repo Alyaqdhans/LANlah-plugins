@@ -1,5 +1,5 @@
 name: osv-scanner
-description: Knows the weaknesses of whatever plugins are made of
+description: Installs osv-scanner, which finds known vulnerabilities
 
 runs:
   using: composite

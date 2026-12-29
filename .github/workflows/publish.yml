@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       plugins:
-        description: Look at these again in any case, for example "dice clear"
+        description: Plugins to check again, for example "dice clear"
         type: string
         default: ""
 
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   which:
-    name: What is new
+    name: Look for new versions
     runs-on: ubuntu-24.04
     outputs:
       plugins: ${{ steps.which.outputs.plugins }}
@@ -61,7 +61,7 @@ jobs:
 
   # New weaknesses are found every day, also in what is listed already.
   weaknesses:
-    name: Look for new weaknesses
+    name: Look for new vulnerabilities
     if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     outputs:
@@ -117,7 +117,7 @@ jobs:
           path: site
 
   deploy:
-    name: Give it to everybody
+    name: Deploy to GitHub Pages
     needs: list
     if: ${{ !cancelled() && needs.list.result == 'success' }}
     runs-on: ubuntu-24.04

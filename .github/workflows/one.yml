@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       plugin:
-        description: Its name in this list
+        description: The name of the plugin in this list
         type: string
         required: true
 
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   check:
-    name: Look at it
+    name: Check
     uses: ./.github/workflows/check.yml
     with:
       plugin: ${{ inputs.plugin }}
@@ -46,7 +46,7 @@ jobs:
         with:
           plugin: ${{ inputs.plugin }}
           sum: ${{ needs.check.outputs.sum }}
-      - name: Sign it
+      - name: Sign the package
         env:
           LIST_KEY: ${{ secrets.LIST_KEY }}
         run: tools/with-key.sh python3 tools/publish.py sign "$PLUGIN" checked-now signed KEYS
@@ -55,5 +55,5 @@ jobs:
         with:
           subject-path: signed/*.lanlah
       - run: python3 tools/publish.py release "$PLUGIN" signed
-      - name: Write down what is known about it
+      - name: Save the results
         run: tools/save.sh "List $PLUGIN $(jq --raw-output .version "checked/$PLUGIN.json")"

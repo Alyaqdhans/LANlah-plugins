@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   tools:
-    name: The tools of this list
+    name: Tests of the tools
     runs-on: ubuntu-24.04
     outputs:
       plugins: ${{ steps.which.outputs.plugins }}
@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover --start-directory tests --verbose
       - id: which
-        name: Which plugins this is about
+        name: Find the plugins that changed
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |

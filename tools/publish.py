@@ -50,7 +50,7 @@ def sign(name, checked, signed, keys):
         waits = {"version": entry["version"], "commit": entry["commit"]}
         save(record(name), {**before, "waits": waits})
         ask_for_reading(entry)
-        print(f"{name} {entry['version']} waits for somebody who reads it")
+        print(f"{name} {entry['version']} waits for a review")
         return
     Path(signed).mkdir(exist_ok=True)
     package = Path(signed) / f"{name}.lanlah"
@@ -70,10 +70,10 @@ def sign(name, checked, signed, keys):
 
 def ask_for_reading(entry):
     more = ", ".join(entry["wants-more"])
-    title = f"{entry['id']} {entry['version']} wants more: {more}"
+    title = f"{entry['id']} {entry['version']} asks for more: {more}"
     if title in gh("issue", "list", "--label", "wants-more", "--json", "title", "--jq", ".[].title").splitlines():
         return
-    text = (f"{report(entry, request(entry['id']))}\n\nWhoever has read it writes this into `plugins/{entry['id']}.toml`:\n\n"
+    text = (f"{report(entry, request(entry['id']))}\n\nOnce you've reviewed it, add this to `plugins/{entry['id']}.toml`:\n\n"
             f"```toml\n[read]\n\"{entry['version']}\" = \"{entry['commit']}\"\n```\n")
     gh("issue", "create", "--title", title, "--label", "wants-more", "--body-file", "-", input=text)
 
@@ -81,9 +81,9 @@ def ask_for_reading(entry):
 def talk_about(entry):
     """The page where people say what they think of a plugin. It is made once."""
     name = entry["name"] if isinstance(entry["name"], str) else entry["name"]["en"]
-    text = (f"What do you think of [{name}]({SITE}/plugins/{entry['id']}/)? Give this a 👍 if you like it, and write "
-            f"below what could be better. That has nothing to do with how safe it is.\n\n"
-            f"Something is wrong with it? [Report it]({LIST}/issues/new?template=report.yml&plugin={entry['id']}) "
+    text = (f"What do you think of [{name}]({SITE}/plugins/{entry['id']}/)? Give this a 👍 if you like it, and tell "
+            f"the author below what could be better. This doesn't change its safety score.\n\n"
+            f"Found a problem? Please [report it]({LIST}/issues/new?template=report.yml&plugin={entry['id']}) "
             f"instead.\n")
     address = gh("issue", "create", "--title", entry["id"], "--label", "plugin", "--body-file", "-", input=text)
     return int(address.rsplit("/", 1)[1])
@@ -114,7 +114,7 @@ def weaknesses(found):
         fine = sorted(name for name in names if re.fullmatch(r"[A-Za-z0-9-]{1,40}", name))
         if entry and entry["known-weaknesses"] != fine:
             save(record(name), {**entry, "known-weaknesses": fine})
-            print(f"{name}: {', '.join(fine) or 'no known weaknesses any more'}")
+            print(f"{name}: {', '.join(fine) or 'no known vulnerabilities anymore'}")
 
 
 def stars(path):
@@ -129,14 +129,14 @@ def answer(name, out):
     entry, change, run = load(Path(out) / f"{name}.json"), os.environ["CHANGE"], os.environ["RUN"]
     if not entry:
         why = os.environ.get("WHY", "")
-        print(f"`{name}` cannot be added yet: {quote(why)}\n" if why else
-              f"`{name}` does not work here yet. [This page]({run}) says why.\n")
-        print("Once you have corrected that in your repository, close this and open it again. Then somebody looks "
-              "once more. `lanlah plugin try .` tells you most of it on your own computer"
-              + (f", and [this page]({run}) says what has happened here." if why else "."))
+        print(f"`{name}` can't be added yet: {quote(why)}\n" if why else
+              f"`{name}` doesn't work here yet. [The log]({run}) says why.\n")
+        print("Once you've fixed that in your repository, close this issue and open it again, and it will be checked "
+              "once more. `lanlah plugin try .` finds most problems on your own computer"
+              + (f", and [the log]({run}) shows what happened here." if why else "."))
         return
-    print(f"Thank you! This is what came of looking at `{name}`:\n\n{report(entry, request(name))}\n\n"
-          f"Now a person reads it: {change}. As soon as they agree, it is in the list.")
+    print(f"Thank you! Here are the results for `{name}`:\n\n{report(entry, request(name))}\n\n"
+          f"The next step is a review by a person: {change}. Once it's approved, your plugin is in the list.")
 
 
 def main():
