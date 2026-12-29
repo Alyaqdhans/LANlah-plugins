@@ -1,0 +1,58 @@
+{
+  "id": "voices",
+  "version": "1.0.0",
+  "name": {
+    "en": "Voices",
+    "ar": "أصوات"
+  },
+  "about": {
+    "en": "Makes you sound like somebody or something else: deeper, higher, a robot, an old radio, or in a large hall.",
+    "ar": "يجعلك تبدو كشخص آخر أو شيء آخر: أعمق أو أعلى أو روبوتًا أو مذياعًا قديمًا أو في قاعة كبيرة."
+  },
+  "icon": "mic",
+  "author": "LANlah",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/voices",
+  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
+  "size": 36779,
+  "hash": "7af9b8a5550370586ada095326c1b5e8360cd3c3258b9a4b211beed486dc9d81",
+  "needs": [
+    "own-voice"
+  ],
+  "web": [],
+  "kinds": [
+    "effect"
+  ],
+  "has-code": true,
+  "is-pinned": true,
+  "unreadable": [],
+  "known-weaknesses": [],
+  "added": "2026-12-29T10:03:54+00:00",
+  "checked": "2026-12-29T10:03:54+00:00",
+  "trial": {
+    "plugin": "voices@cx2gyjuf3uz253cny6x7a66ygs2ky4vohm7tohqfqrvj4jeozvza",
+    "version": "1.0.0",
+    "faults": [],
+    "size": 36782,
+    "start": 2,
+    "worked": 0,
+    "memory": 0,
+    "calls": {},
+    "used": [
+      "own-voice"
+    ],
+    "undeclared": [],
+    "unused": [],
+    "servers": [],
+    "drawn": {},
+    "voices": {
+      "deep": 0.001859458,
+      "hall": 0.0006180045,
+      "high": 0.001693253,
+      "radio": 0.0014918715,
+      "robot": 0.00081356
+    },
+    "deeds": []
+  },
+  "issue": 9
+}
