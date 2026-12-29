@@ -12,10 +12,10 @@
   "icon": "list-checks",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/list",
-  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
-  "size": 42703,
-  "hash": "0c1e3fa1827fefdb3d2f447ea4d6405dd3119caf5ca87ea3dac96f3f4adf743c",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/list",
+  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
+  "size": 42792,
+  "hash": "e44017fb5b0f379c349f5af8385dbf92d96549e53f45aece1d27a12dc8a06741",
   "needs": [
     "write"
   ],
@@ -29,15 +29,27 @@
   "has-code": true,
   "is-pinned": true,
   "unreadable": [],
+  "pictures": [
+    {
+      "file": "list-1.webp",
+      "width": 1000,
+      "height": 640,
+      "about": {
+        "en": "Somebody has the bread already, and somebody else wants a melon",
+        "ar": "أحضر أحدهم الخبز، وآخر يريد بطيخًا"
+      }
+    }
+  ],
+  "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:01:40+00:00",
-  "checked": "2026-12-29T10:01:40+00:00",
+  "checked": "2026-12-29T12:30:17+00:00",
   "trial": {
-    "plugin": "list@7xglze22umlawisshwcqi6qpn5s4wrpxu6dibhofiunpdp64ig7q",
+    "plugin": "list@ugojcqno4hossvqcqy7obweoy7f3lvjvpmwvfvv7joxbgbwjoinq",
     "version": "1.0.0",
     "faults": [],
-    "size": 42701,
-    "start": 46,
+    "size": 42787,
+    "start": 62,
     "worked": 0,
     "memory": 1114112,
     "calls": {
@@ -76,5 +88,14 @@
       "did something with a card"
     ]
   },
-  "issue": 4
+  "wants-more": [],
+  "issue": 4,
+  "versions": [
+    {
+      "version": "1.0.0",
+      "checked": "2026-12-29T12:30:17+00:00",
+      "size": 42792,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/list"
+    }
+  ]
 }
