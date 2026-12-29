@@ -12,10 +12,10 @@
   "icon": "dices",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/dice",
-  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
-  "size": 47780,
-  "hash": "3cd9608f6117df8a7ded4cb0dae711a0aab233f6c6f020e310bb8ddb9037aa17",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/dice",
+  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
+  "size": 47831,
+  "hash": "cbc016816c37c02240dba9b0dd8905f69bc482b7127e613c0a96d29f81502846",
   "needs": [
     "write"
   ],
@@ -29,15 +29,27 @@
   "has-code": true,
   "is-pinned": true,
   "unreadable": [],
+  "pictures": [
+    {
+      "file": "dice-1.webp",
+      "width": 1000,
+      "height": 640,
+      "about": {
+        "en": "Others have rolled along",
+        "ar": "رمى الآخرون أيضًا"
+      }
+    }
+  ],
+  "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:01:49+00:00",
-  "checked": "2026-12-29T10:01:49+00:00",
+  "checked": "2026-12-29T12:30:35+00:00",
   "trial": {
-    "plugin": "dice@5d5cs4wl6wr4xn75zlmxhhjd7ukbe4okhkny35l6baoxloixxv4a",
+    "plugin": "dice@7vnx5xjlh6abasxx27ifeqvjzje4eowrq45ilacygh33sl3yqqzq",
     "version": "1.0.0",
     "faults": [],
-    "size": 47781,
-    "start": 45,
+    "size": 47829,
+    "start": 62,
     "worked": 1,
     "memory": 1114112,
     "calls": {
@@ -62,12 +74,21 @@
     "voices": {},
     "deeds": [
       "opened the panel cup",
-      "sent a card, and for all others: 🎲 2d6: 3 + 4 = 7",
+      "sent a card, and for all others: 🎲 2d6: 1 + 1 = 2",
       "opened the panel cup",
-      "sent a card, and for all others: 🎲 2d4: 2 + 4 = 6",
+      "sent a card, and for all others: 🎲 2d4: 3 + 2 = 5",
       "did something with a card",
       "did something with a card"
     ]
   },
-  "issue": 6
+  "wants-more": [],
+  "issue": 6,
+  "versions": [
+    {
+      "version": "1.0.0",
+      "checked": "2026-12-29T12:30:35+00:00",
+      "size": 47831,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/dice"
+    }
+  ]
 }
