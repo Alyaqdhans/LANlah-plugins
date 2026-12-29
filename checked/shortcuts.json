@@ -1,21 +1,21 @@
 {
   "id": "shortcuts",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
-    "en": "Shortcuts",
-    "ar": "اختصارات"
+    "en": "Text shortcuts",
+    "ar": "اختصارات النص"
   },
   "about": {
-    "en": "Writes out short words before you send them, such as :shrug: or whatever you choose.",
-    "ar": "تكتب الكلمات المختصرة كاملة قبل أن ترسلها، مثل :shrug: أو أي شيء تختاره."
+    "en": "Turns abbreviations into the full text before you send them, such as :shrug: or your own.",
+    "ar": "تحوّل الاختصارات إلى النص الكامل قبل أن ترسله، مثل :shrug: أو اختصاراتك الخاصة."
   },
   "icon": "zap",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/shortcuts",
-  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
-  "size": 40044,
-  "hash": "c5c1abbc3955b7d7d7d5416e10a86abda8ea5d6875d3f167539860d47db74500",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/shortcuts",
+  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
+  "size": 40063,
+  "hash": "0a3c14956bd5d9502889a7d075020df66d6f3fcbe0038fa895b68e7d5f405204",
   "needs": [
     "change-sent"
   ],
@@ -30,21 +30,21 @@
       "width": 1000,
       "height": 640,
       "about": {
-        "en": "Your short words, and what becomes of them",
-        "ar": "كلماتك المختصرة وما تصير إليه"
+        "en": "Your abbreviations, and what they turn into",
+        "ar": "اختصاراتك وما تتحول إليه"
       }
     }
   ],
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:03:24+00:00",
-  "checked": "2026-12-29T12:32:38+00:00",
+  "checked": "2026-12-29T14:12:15+00:00",
   "trial": {
-    "plugin": "shortcuts@jeqxdys4fjifulhjiez4bus2qfs3smlwm4gqtej4mtwc6nd4q7fq",
-    "version": "1.0.0",
+    "plugin": "shortcuts@yqyjeodd7tbeys72gdsvlvad74d2uezohpac5ur6to4xlsiqzcfq",
+    "version": "1.0.1",
     "faults": [],
-    "size": 40043,
-    "start": 62,
+    "size": 40067,
+    "start": 58,
     "worked": 0,
     "memory": 1114112,
     "calls": {
@@ -70,6 +70,12 @@
   "wants-more": [],
   "issue": 8,
   "versions": [
+    {
+      "version": "1.0.1",
+      "checked": "2026-12-29T14:12:15+00:00",
+      "size": 40063,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/shortcuts"
+    },
     {
       "version": "1.0.0",
       "checked": "2026-12-29T12:32:38+00:00",
