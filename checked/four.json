@@ -12,10 +12,10 @@
   "icon": "grid-3x3",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/four",
-  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
-  "size": 33897,
-  "hash": "98e173d84cc3ced1a0b0ea3b45d6189bde4d9a76c7594d822249f2a280543718",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/four",
+  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
+  "size": 33957,
+  "hash": "d6da983ef998d1d6312e8fab10023fbde328db6a3186e618e072831201b426f2",
   "needs": [
     "write"
   ],
@@ -28,15 +28,27 @@
   "has-code": true,
   "is-pinned": true,
   "unreadable": [],
+  "pictures": [
+    {
+      "file": "four-1.webp",
+      "width": 1000,
+      "height": 640,
+      "about": {
+        "en": "A game in the middle of a conversation",
+        "ar": "لعبة في وسط محادثة"
+      }
+    }
+  ],
+  "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:01:43+00:00",
-  "checked": "2026-12-29T10:01:43+00:00",
+  "checked": "2026-12-29T12:30:51+00:00",
   "trial": {
-    "plugin": "four@mdk4pegkeqlu7fdpn57podieck3kkx2thswoe7l4yuctnqzbfy5a",
+    "plugin": "four@mjg7ebdrokgtsfxqxvm5iid5bonjfhpcleimcsnughko35dpqtkq",
     "version": "1.0.0",
     "faults": [],
-    "size": 33896,
-    "start": 43,
+    "size": 33953,
+    "start": 33,
     "worked": 0,
     "memory": 1114112,
     "calls": {
@@ -60,5 +72,14 @@
       "did something with a card"
     ]
   },
-  "issue": 5
+  "wants-more": [],
+  "issue": 5,
+  "versions": [
+    {
+      "version": "1.0.0",
+      "checked": "2026-12-29T12:30:51+00:00",
+      "size": 33957,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/four"
+    }
+  ]
 }
