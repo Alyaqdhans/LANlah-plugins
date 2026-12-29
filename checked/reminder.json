@@ -12,10 +12,10 @@
   "icon": "alarm-clock",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/reminder",
-  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
-  "size": 43708,
-  "hash": "6785d309468d24b1d4ef0ef19a5274e4bf64e53d48eeb32d081f6cb7dd2ca77e",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/reminder",
+  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
+  "size": 43767,
+  "hash": "e902043ad8c51635c1dc247b9e0633e6645e0ff6e42b61fffbd5036a326090b3",
   "needs": [
     "notify"
   ],
@@ -28,15 +28,27 @@
   "has-code": true,
   "is-pinned": true,
   "unreadable": [],
+  "pictures": [
+    {
+      "file": "reminder-1.webp",
+      "width": 1000,
+      "height": 640,
+      "about": {
+        "en": "What it will remind you of",
+        "ar": "ما ستذكّرك به"
+      }
+    }
+  ],
+  "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:01:16+00:00",
-  "checked": "2026-12-29T10:01:16+00:00",
+  "checked": "2026-12-29T12:30:17+00:00",
   "trial": {
-    "plugin": "reminder@6bk7p5pfw2ppoo6x6c33yx2ths3rtrjqlb57r7owl5h6jvirhcia",
+    "plugin": "reminder@zq37jfielq6lufgcwigrpw25zjhl7cprumwr2bnsp473pe2x26hq",
     "version": "1.0.0",
     "faults": [],
-    "size": 43707,
-    "start": 69,
+    "size": 43768,
+    "start": 223,
     "worked": 0,
     "memory": 1114112,
     "calls": {
@@ -68,5 +80,14 @@
       "notified: Reminder: A message that you wanted to come back to"
     ]
   },
-  "issue": 3
+  "wants-more": [],
+  "issue": 3,
+  "versions": [
+    {
+      "version": "1.0.0",
+      "checked": "2026-12-29T12:30:17+00:00",
+      "size": 43767,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/reminder"
+    }
+  ]
 }
