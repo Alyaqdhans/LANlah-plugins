@@ -12,10 +12,10 @@
   "icon": "eye",
   "author": "LANlah",
   "license": "GPL-3.0-or-later AND OFL-1.1",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/clear",
-  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
-  "size": 196143,
-  "hash": "6e71ec71591e3556833f5848e513a639e4cdc9e860786afd87e14bd9dc35d0c9",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/clear",
+  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
+  "size": 196206,
+  "hash": "dcca5f6e3739d6883ddf5851b15e8a67e21330863a1c8afb0b89f686f4f27040",
   "needs": [],
   "web": [],
   "kinds": [
@@ -25,15 +25,53 @@
   "has-code": false,
   "is-pinned": true,
   "unreadable": [],
+  "pictures": [
+    {
+      "file": "clear-1.webp",
+      "width": 1000,
+      "height": 640,
+      "about": {
+        "en": "By day",
+        "ar": "نهارًا"
+      }
+    },
+    {
+      "file": "clear-2.webp",
+      "width": 1000,
+      "height": 640,
+      "about": {
+        "en": "By night",
+        "ar": "ليلًا"
+      }
+    }
+  ],
+  "palettes": [
+    {
+      "label": {
+        "en": "Strong contrast",
+        "ar": "تباين قوي"
+      },
+      "light": [
+        "#ffffff",
+        "#000000",
+        "#0036b8"
+      ],
+      "dark": [
+        "#000000",
+        "#ffffff",
+        "#ffd23f"
+      ]
+    }
+  ],
   "known-weaknesses": [],
   "added": "2026-12-29T10:00:44+00:00",
-  "checked": "2026-12-29T10:00:44+00:00",
+  "checked": "2026-12-29T12:29:36+00:00",
   "trial": {
-    "plugin": "clear@2kd46jxfwjseivfbj4fwrohyseefp2srs4izvaspb2y3hoin62ja",
+    "plugin": "clear@s6e7rauwdsbjgrcpublc4hx3oxh7maf6gtirl2c6ekvkycd42y6q",
     "version": "1.0.0",
     "faults": [],
-    "size": 196150,
-    "start": 4,
+    "size": 196202,
+    "start": 3,
     "worked": 0,
     "memory": 0,
     "calls": {},
@@ -45,5 +83,14 @@
     "voices": {},
     "deeds": []
   },
-  "issue": 1
+  "wants-more": [],
+  "issue": 1,
+  "versions": [
+    {
+      "version": "1.0.0",
+      "checked": "2026-12-29T12:29:36+00:00",
+      "size": 196206,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/clear"
+    }
+  ]
 }
