@@ -1,0 +1,7 @@
+source = "https://github.com/Alyaqdhans/LANlah-plugins"
+folder = "python"
+branch = "samples"
+
+# Whoever has read the source at exactly this commit takes the # away.
+# [read]
+# "0.1.0" = "1e8d266a862224d950cbc9b0be3820797beaa510"
