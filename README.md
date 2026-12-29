@@ -41,6 +41,8 @@ flowchart LR
 
 You never send a finished file. GitHub makes it from the source that everybody can read, so nobody has to believe that the two belong together.
 
+**Pictures** make it easier to understand. Name up to six of them with `[[picture]]` in `plugin.toml`, and they stand on its page on the website. The colours of a look are shown there by themselves.
+
 **New versions** need nothing at all: raise `version` in `plugin.toml` and push. The list looks for them every six hours. Only a version that wants more than the one before waits until a person has read it.
 
 **What does not come in:** plugins without a licence, plugins that do something they do not say, letters that nobody can see in the source, names and icons that pretend to be somebody else, and whatever is made to hurt people.
@@ -72,6 +74,7 @@ Whatever turns out to be harmful goes into [`harmful.toml`](harmful.toml). LANla
 Yes, all of it. This needs [Python](https://www.python.org) 3.11 or later and LANlah 0.8.0 or later:
 
 ```sh
+pip install -r tools/requirements.txt    # opens the pictures of plugins
 python tools/check.py build dice out     # build it from its source
 python tools/check.py try dice out       # try it, and rate it (looks for weaknesses with osv-scanner, if it is there)
 python -m unittest discover -s tests     # the tests of these tools
@@ -89,7 +92,7 @@ python -m unittest discover -s tests     # the tests of these tools
 | `plugins/` | One small file for every plugin: where its source is, and which versions somebody has read |
 | `checked/` | What came of building and trying it. Written by GitHub |
 | `harmful.toml` | What nobody should have |
-| `tools/` | Everything that happens here, in plain Python without packages |
+| `tools/` | Everything that happens here, in plain Python |
 | [`index.json`](https://alyaqdhans.github.io/LANlah-plugins/index.json) | The finished list, for LANlah, for the website and for you |
 
 </details>

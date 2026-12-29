@@ -12,6 +12,7 @@ What is known about a plugin is in checked/NAME.json. Only this file changes it.
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -55,10 +56,15 @@ def sign(name, checked, signed, keys):
     package = Path(signed) / f"{name}.lanlah"
     subprocess.run([LANLAH, "plugin", "sign", str(Path(checked) / f"{name}.lanlah"), str(package),
                     "--data", str(keys)], check=True)
+    for picture in entry["pictures"]:
+        shutil.copy(Path(checked) / picture["file"], signed)
     # Another signature makes another file, but what is in it is the same.
     entry["size"] = package.stat().st_size
     if "issue" in before:
         entry["issue"] = before["issue"]
+    this = {key: entry[key] for key in ("version", "checked", "size", "source")}
+    others = [one for one in before.get("versions", []) if one["version"] != entry["version"]]
+    entry["versions"] = [this, *others]
     save(record(name), entry)
 
 
@@ -88,15 +94,16 @@ def release(name, signed):
     if not package.is_file():
         return
     entry = load(record(name))
+    files = [str(package), *(str(Path(signed) / picture["file"]) for picture in entry["pictures"])]
     if "issue" not in entry:
         entry["issue"] = talk_about(entry)
         save(record(name), entry)
     tag = f"{name}-{entry['version']}"
     if subprocess.run(["gh", "release", "view", tag], capture_output=True, check=False).returncode:
-        gh("release", "create", tag, str(package), "--title", tag, "--notes-file", "-", "--latest=false",
+        gh("release", "create", tag, *files, "--title", tag, "--notes-file", "-", "--latest=false",
            input=report(entry, request(name)))
     else:
-        gh("release", "upload", tag, str(package), "--clobber")
+        gh("release", "upload", tag, *files, "--clobber")
     print(f"{tag} is out")
 
 

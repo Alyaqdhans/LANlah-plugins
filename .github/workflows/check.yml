@@ -76,14 +76,13 @@ jobs:
         env:
           SUM: ${{ needs.build.outputs.sum }}
         run: test "$(sha256sum < "out/$PLUGIN.lanlah" | cut -d ' ' -f 1)" = "$SUM"
+      - run: pip install --break-system-packages --quiet --require-hashes --requirement tools/requirements.txt
       - run: python3 tools/check.py try "$PLUGIN" out
       - id: sum
-        run: echo "sum=$(cat "out/$PLUGIN.json" "out/$PLUGIN.lanlah" | sha256sum | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+        run: echo "sum=$(tools/sum.sh out)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: checked-${{ inputs.plugin }}
-          path: |
-            out/${{ inputs.plugin }}.json
-            out/${{ inputs.plugin }}.lanlah
+          path: out
           if-no-files-found: error
           retention-days: 7

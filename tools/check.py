@@ -6,7 +6,8 @@
 
 The first one runs whatever the source says, so it only ever happens on a computer that is thrown
 away, and nothing but the package leaves it. The second one runs on another computer. It only
-reads the source, and the plugin runs in the sandbox of LANlah. The result is OUT/ID.json.
+reads the source, and the plugin runs in the sandbox of LANlah. The result is OUT/ID.json, and its
+pictures next to that, for which it needs Pillow.
 
 LANLAH says where the program of LANlah is.
 """
@@ -152,6 +153,47 @@ def look_for_the_unseen(folder):
             raise Refused(f"{path.relative_to(folder)}, line {line}: letters that nobody can see ({codes})")
 
 
+def draw(name, about, folder, out):
+    """Makes new pictures out of those that a plugin has for its page, so that nothing but the
+    picture itself is left of a file."""
+    from PIL import Image
+
+    found = []
+    for number, picture in enumerate(about.get("picture", []), start=1):
+        path, target = folder / picture["file"], out / f"{name}-{number}.webp"
+        if not path.is_file() or not path.resolve().is_relative_to(folder.resolve()):
+            raise Refused(f"there is no {picture['file']}")
+        if path.stat().st_size > 10_000_000:
+            raise Refused(f"{picture['file']}: a picture can have up to 10 MB")
+        try:
+            with Image.open(path, formats=["PNG", "JPEG", "WEBP", "AVIF"]) as image:
+                if image.width * image.height > 40_000_000:
+                    raise Refused(f"{picture['file']}: a picture can have up to 40 megapixels")
+                image = image.convert("RGBA" if image.has_transparency_data else "RGB")
+                image.thumbnail((1600, 1600))
+                # Windows and letters stay sharp like that, and are often smaller as well.
+                image.save(target, lossless=True, method=6)
+                if target.stat().st_size > 300_000:
+                    image.save(target, quality=90, method=6)
+        except OSError as error:
+            raise Refused(f"{picture['file']}: this is no picture that can be opened") from error
+        found.append({"file": target.name, "width": image.width, "height": image.height,
+                      "about": picture["about"]})
+    return found
+
+
+def palettes(about, folder):
+    """The colours that a plugin brings, so that people can see them."""
+    found = []
+    for look in about.get("colours", []):
+        parts = tomllib.loads((folder / look["file"]).read_text(encoding="utf-8"))
+        times = {time: [parts[time][part] for part in ("sheet", "ink", "line")] for time in ("light", "dark")}
+        if not all(re.fullmatch("#[0-9A-Fa-f]{6}", colour) for time in times.values() for colour in time):
+            raise Refused(f"{look['file']}: there is something in it that is no colour")
+        found.append({"label": look["label"], **times})
+    return found
+
+
 def unreadable(folder):
     """Files in the source that are no pictures, sounds or fonts, and that nobody can read."""
     found = []
@@ -252,6 +294,8 @@ def attempt(name, out):
             "has-code": code,
             "is-pinned": not code or is_pinned(folder, whole),
             "unreadable": unreadable(folder) if code else [],
+            "pictures": draw(name, about, folder, out),
+            "palettes": palettes(about, folder),
             "known-weaknesses": weaknesses(folder, whole) if code else [],
             "added": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "checked": datetime.now(timezone.utc).isoformat(timespec="seconds"),

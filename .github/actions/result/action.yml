@@ -18,6 +18,5 @@ runs:
         path: checked-now
     - shell: bash
       env:
-        PLUGIN: ${{ inputs.plugin }}
         SUM: ${{ inputs.sum }}
-      run: test "$(cat "checked-now/$PLUGIN.json" "checked-now/$PLUGIN.lanlah" | sha256sum | cut -d ' ' -f 1)" = "$SUM"
+      run: test "$(tools/sum.sh checked-now)" = "$SUM"

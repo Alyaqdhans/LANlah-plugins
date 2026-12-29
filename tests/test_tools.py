@@ -107,6 +107,36 @@ class Looking(unittest.TestCase):
             self.assertEqual(check.unreadable(Path(place)), ["a?b?.rs", "model.bin"])
         self.assertEqual(rate.source(entry(unreadable=["model.bin"]))[0], 1)
 
+    def test_pictures_are_drawn_anew(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow is not here")
+        with tempfile.TemporaryDirectory() as place:
+            folder, out = Path(place) / "source", Path(place) / "out"
+            (folder / "pictures").mkdir(parents=True)
+            out.mkdir()
+            Image.new("RGB", (3200, 1000), "#e98b55").save(folder / "pictures/a.png")
+            about = {"picture": [{"file": "pictures/a.png", "about": "Copper"}]}
+            self.assertEqual(check.draw("dice", about, folder, out),
+                             [{"file": "dice-1.webp", "width": 1600, "height": 500, "about": "Copper"}])
+            with Image.open(out / "dice-1.webp") as drawn:
+                self.assertEqual((drawn.format, drawn.size), ("WEBP", (1600, 500)))
+            (folder / "bad.png").write_bytes(b"\x89PNG something else")
+            for odd in ["bad.png", "none.png", "../out/dice-1.webp"]:
+                with self.assertRaises(check.Refused, msg=odd):
+                    check.draw("dice", {"picture": [{"file": odd, "about": "x"}]}, folder, out)
+
+    def test_only_colours_are_colours(self):
+        with tempfile.TemporaryDirectory() as place:
+            path, about = Path(place) / "sea.toml", {"colours": [{"label": "Sea", "file": "sea.toml"}]}
+            text = '[light]\nsheet = "#ffffff"\nink = "#000000"\nline = "#0F6A70"\n'
+            path.write_text(text + text.replace("light", "dark"), encoding="utf-8")
+            self.assertEqual(check.palettes(about, Path(place))[0]["light"], ["#ffffff", "#000000", "#0F6A70"])
+            path.write_text((text + text.replace("light", "dark")).replace("#000000", "red;x"), encoding="utf-8")
+            with self.assertRaises(check.Refused):
+                check.palettes(about, Path(place))
+
     def test_what_a_plugin_says_stays_a_quote(self):
         self.assertEqual(check.quote("sent `x`\n\n![](https://bad.example) @you"), "`sent 'x' ![](https://bad.example) @you`")
 
@@ -148,7 +178,10 @@ class Listing(unittest.TestCase):
 
     def test_a_plugin_is_in_the_list_until_somebody_takes_it_out(self):
         whole = entry(id="dice", name="Dice", about="Rolls", icon="dices", author="You", license="MIT", size=1,
-                      hash="0" * 64, source="https://github.com/you/dice/tree/" + "a" * 40, issue=7)
+                      hash="0" * 64, source="https://github.com/you/dice/tree/" + "a" * 40, issue=7, palettes=[],
+                      pictures=[{"file": "dice-1.webp", "width": 9, "height": 9, "about": "Dice"}],
+                      versions=[{"version": version, "checked": NOW.isoformat(), "size": 1, "source": ""}
+                                for version in ("1.0.0", "0.9.0")])
         with tempfile.TemporaryDirectory() as place, unittest.mock.patch.object(index, "HERE", Path(place)):
             for folder in ["checked", "plugins"]:
                 (Path(place) / folder).mkdir()
@@ -160,6 +193,8 @@ class Listing(unittest.TestCase):
             made = index.index({"dice": 3})
             self.look_at(made)
             self.assertEqual([made["plugins"][0][key] for key in ["id", "stars", "talk"]], ["dice", 3, 7])
+            self.assertTrue(made["plugins"][0]["pictures"][0]["file"].endswith("/dice-1.0.0/dice-1.webp"))
+            self.assertTrue(made["plugins"][0]["versions"][1]["file"].endswith("/dice-0.9.0/dice.lanlah"))
             self.assertEqual(made["harmful"], [{"plugin": "bad", "versions": [], "why": {"en": "It is bad", "ar": "ضارة"}}])
 
 

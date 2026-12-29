@@ -20,6 +20,14 @@ FIELDS = ["id", "version", "name", "about", "icon", "author", "license", "source
           "needs", "web", "kinds"]
 
 
+def moment(text):
+    return int(datetime.fromisoformat(text).timestamp() * 1000)
+
+
+def file_of(entry, version, name):
+    return f"{FILES}/{entry['id']}-{version}/{name}"
+
+
 def index(stars=None, now=None):
     stars = stars or {}
     plugins = []
@@ -31,9 +39,15 @@ def index(stars=None, now=None):
             continue
         plugin = tomllib.loads(request.read_text(encoding="utf-8"))
         offer = {field: entry[field] for field in FIELDS}
-        offer["file"] = f"{FILES}/{entry['id']}-{entry['version']}/{entry['id']}.lanlah"
+        offer["file"] = file_of(entry, entry["version"], f"{entry['id']}.lanlah")
         offer["rating"] = rate(entry, plugin, now)
-        offer["added"] = int(datetime.fromisoformat(entry["added"]).timestamp() * 1000)
+        offer["added"] = moment(entry["added"])
+        offer["palettes"] = entry.get("palettes", [])
+        offer["pictures"] = [{**picture, "file": file_of(entry, entry["version"], picture["file"])}
+                             for picture in entry.get("pictures", [])]
+        offer["versions"] = [{"version": one["version"], "listed": moment(one["checked"]), "size": one["size"],
+                              "file": file_of(entry, one["version"], f"{entry['id']}.lanlah")}
+                             for one in entry.get("versions", [])]
         offer["stars"] = stars.get(entry["id"], 0)
         if "issue" in entry:
             offer["talk"] = entry["issue"]
