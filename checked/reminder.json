@@ -1,0 +1,72 @@
+{
+  "id": "reminder",
+  "version": "1.0.0",
+  "name": {
+    "en": "Reminder",
+    "ar": "تذكير"
+  },
+  "about": {
+    "en": "Tells you something later, even if LANlah was closed in between.",
+    "ar": "يذكّرك بشيء لاحقًا، حتى لو أُغلق LANlah في هذه الأثناء."
+  },
+  "icon": "alarm-clock",
+  "author": "LANlah",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/reminder",
+  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
+  "size": 43708,
+  "hash": "6785d309468d24b1d4ef0ef19a5274e4bf64e53d48eeb32d081f6cb7dd2ca77e",
+  "needs": [
+    "notify"
+  ],
+  "web": [],
+  "kinds": [
+    "button",
+    "command",
+    "panel"
+  ],
+  "has-code": true,
+  "is-pinned": true,
+  "unreadable": [],
+  "known-weaknesses": [],
+  "added": "2026-12-29T10:01:16+00:00",
+  "checked": "2026-12-29T10:01:16+00:00",
+  "trial": {
+    "plugin": "reminder@6bk7p5pfw2ppoo6x6c33yx2ths3rtrjqlb57r7owl5h6jvirhcia",
+    "version": "1.0.0",
+    "faults": [],
+    "size": 43707,
+    "start": 69,
+    "worked": 0,
+    "memory": 1114112,
+    "calls": {
+      "clock.after": 2,
+      "clock.now": 7,
+      "keep.get": 1,
+      "keep.set": 3,
+      "window.language": 9,
+      "window.notify": 2,
+      "window.open": 1,
+      "window.redraw": 1,
+      "window.say": 2
+    },
+    "used": [
+      "notify"
+    ],
+    "undeclared": [],
+    "unused": [],
+    "servers": [],
+    "drawn": {
+      "list": 1
+    },
+    "voices": {},
+    "deeds": [
+      "opened the panel list",
+      "said: You will hear from me in 20m",
+      "said: You will hear from me in 1h 0m",
+      "notified: Reminder: tea",
+      "notified: Reminder: A message that you wanted to come back to"
+    ]
+  },
+  "issue": 3
+}
