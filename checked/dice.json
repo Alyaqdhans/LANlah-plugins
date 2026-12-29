@@ -1,21 +1,21 @@
 {
   "id": "dice",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Dice",
     "ar": "نرد"
   },
   "about": {
-    "en": "Rolls dice for everybody to see. Others can roll along with one press.",
-    "ar": "ارمِ النرد أمام الجميع، ويمكن للآخرين الرمي معك بضغطة واحدة."
+    "en": "Roll dice that everyone can see. Others can join in with one press.",
+    "ar": "ارمِ النرد أمام الجميع، ويستطيع الآخرون أن يرموا معك بضغطة."
   },
   "icon": "dices",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/dice",
-  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
-  "size": 47831,
-  "hash": "cbc016816c37c02240dba9b0dd8905f69bc482b7127e613c0a96d29f81502846",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/dice",
+  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
+  "size": 47800,
+  "hash": "95460ee3dc7e1bf8cca8f5177ab4a2bd295b3751a87702e37c7bdf574b2f5099",
   "needs": [
     "write"
   ],
@@ -35,22 +35,22 @@
       "width": 1000,
       "height": 640,
       "about": {
-        "en": "Others have rolled along",
-        "ar": "رمى الآخرون أيضًا"
+        "en": "A roll that others have joined",
+        "ar": "رمية شارك فيها آخرون"
       }
     }
   ],
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:01:49+00:00",
-  "checked": "2026-12-29T12:30:35+00:00",
+  "checked": "2026-12-29T14:09:56+00:00",
   "trial": {
-    "plugin": "dice@7vnx5xjlh6abasxx27ifeqvjzje4eowrq45ilacygh33sl3yqqzq",
-    "version": "1.0.0",
+    "plugin": "dice@c7nifgnjdsit6477i7a6iugu7qvra3wucnhh64np67zej4apuvua",
+    "version": "1.0.1",
     "faults": [],
-    "size": 47829,
-    "start": 62,
-    "worked": 1,
+    "size": 47804,
+    "start": 59,
+    "worked": 0,
     "memory": 1114112,
     "calls": {
       "clock.now": 8,
@@ -74,9 +74,9 @@
     "voices": {},
     "deeds": [
       "opened the panel cup",
-      "sent a card, and for all others: 🎲 2d6: 1 + 1 = 2",
+      "sent a card, and for all others: 🎲 2d6: 6 + 4 = 10",
       "opened the panel cup",
-      "sent a card, and for all others: 🎲 2d4: 3 + 2 = 5",
+      "sent a card, and for all others: 🎲 2d4: 2 + 2 = 4",
       "did something with a card",
       "did something with a card"
     ]
@@ -84,6 +84,12 @@
   "wants-more": [],
   "issue": 6,
   "versions": [
+    {
+      "version": "1.0.1",
+      "checked": "2026-12-29T14:09:56+00:00",
+      "size": 47800,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/dice"
+    },
     {
       "version": "1.0.0",
       "checked": "2026-12-29T12:30:35+00:00",
