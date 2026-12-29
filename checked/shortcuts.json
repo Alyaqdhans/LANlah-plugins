@@ -1,0 +1,59 @@
+{
+  "id": "shortcuts",
+  "version": "1.0.0",
+  "name": {
+    "en": "Shortcuts",
+    "ar": "اختصارات"
+  },
+  "about": {
+    "en": "Writes out short words before you send them, such as :shrug: or whatever you choose.",
+    "ar": "تكتب الكلمات المختصرة كاملة قبل أن ترسلها، مثل :shrug: أو أي شيء تختاره."
+  },
+  "icon": "zap",
+  "author": "LANlah",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/shortcuts",
+  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
+  "size": 39978,
+  "hash": "6ef671129573d04b57c78e9bc013832e005b465303e3d0627885b0a9b2604cd9",
+  "needs": [
+    "change-sent"
+  ],
+  "web": [],
+  "kinds": [],
+  "has-code": true,
+  "is-pinned": true,
+  "unreadable": [],
+  "known-weaknesses": [],
+  "added": "2026-12-29T10:03:24+00:00",
+  "checked": "2026-12-29T10:03:24+00:00",
+  "trial": {
+    "plugin": "shortcuts@csemcoh24kfynm4olffqhsmle7jhoyj3ubc5fncjxy54ifzbv5wa",
+    "version": "1.0.0",
+    "faults": [],
+    "size": 39973,
+    "start": 46,
+    "worked": 0,
+    "memory": 1114112,
+    "calls": {
+      "keep.get": 1,
+      "keep.set": 3,
+      "window.language": 32
+    },
+    "used": [
+      "change-sent"
+    ],
+    "undeclared": [],
+    "unused": [],
+    "servers": [],
+    "drawn": {
+      "words": 12
+    },
+    "voices": {},
+    "deeds": [
+      "looked at `teh cat :shrug:` before it was sent: Fine(\"teh cat :shrug:\")",
+      "looked at `a text about nothing` before it was sent: Fine(\"a text about nothing\")"
+    ]
+  },
+  "issue": 8
+}
