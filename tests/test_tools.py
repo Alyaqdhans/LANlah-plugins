@@ -169,6 +169,24 @@ class Asking(unittest.TestCase):
                 ask.understand(self.form(source, folder))
 
 
+class Weaknesses(unittest.TestCase):
+    def test_only_what_belongs_to_the_plugin_is_scanned(self):
+        with tempfile.TemporaryDirectory() as place:
+            whole = Path(place)
+            for path in ["Cargo.lock", "dice/plugin.toml", "bot/requirements.txt", "bot/plugin.toml"]:
+                (whole / path).parent.mkdir(exist_ok=True)
+                (whole / path).touch()
+            said = unittest.mock.Mock(returncode=1, stdout=json.dumps({"results": [{"packages": [{"groups": [
+                {"ids": ["B"], "max_severity": "9.8"}, {"ids": ["A"], "max_severity": "7.0"},
+                {"ids": ["C"], "max_severity": "3.1"}, {"ids": ["D"], "max_severity": ""}]}]}]}))
+            with unittest.mock.patch("shutil.which", return_value="osv-scanner"), \
+                    unittest.mock.patch("subprocess.run", return_value=said) as run:
+                self.assertEqual(check.weaknesses(whole / "dice", whole), ["A", "B"])
+                self.assertEqual(run.call_args.args[0][-1], str(whole))
+                check.weaknesses(whole / "bot", whole)
+                self.assertEqual(run.call_args.args[0][-1], str(whole / "bot"))
+
+
 class Answering(unittest.TestCase):
     def answer(self, **why):
         about = {"CHANGE": "", "RUN": "https://example.org/run", **why}

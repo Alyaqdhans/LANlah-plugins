@@ -228,8 +228,9 @@ def weaknesses(folder, whole):
     if not scanner:
         print("::warning::osv-scanner is not there, so nobody has looked for known weaknesses")
         return []
+    # Something else in the same repository is not the plugin's fault.
     place = folder
-    while place != whole and not any((place / name).is_file() for name in PINS):
+    while place != whole and not any((place / name).is_file() for name in [*PINS, "requirements.txt"]):
         place = place.parent
     found = subprocess.run([scanner, "scan", "source", "--format", "json", str(place)],
                            encoding="utf-8", capture_output=True, check=False)
