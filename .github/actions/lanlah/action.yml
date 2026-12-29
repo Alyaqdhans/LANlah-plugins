@@ -16,15 +16,8 @@ runs:
         sudo apt-get update --quiet
         sudo apt-get install --yes --quiet --no-install-recommends libasound2t64
         mkdir -p "$HOME/bin"
-        # Plugins are there since 0.8.0. Until that is out, somebody has put it here by hand.
-        newest=$(gh release view --repo Alyaqdhans/LANlah --json tagName --jq .tagName)
-        if [ "$(printf '%s\n' v0.8.0 "$newest" | sort --version-sort | head -1)" = v0.8.0 ]; then
-          gh release download "$newest" --repo Alyaqdhans/LANlah --pattern '*-linux-x86_64.tar.gz' --output lanlah.tar.gz
-          gh attestation verify lanlah.tar.gz --repo Alyaqdhans/LANlah
-          tar --extract --file lanlah.tar.gz --strip-components 2 --directory "$HOME/bin" --wildcards '*/bin/lanlah'
-        else
-          gh release download tools --repo Alyaqdhans/LANlah-plugins --pattern lanlah --dir "$HOME/bin"
-        fi
-        chmod +x "$HOME/bin/lanlah"
+        gh release download --repo Alyaqdhans/LANlah --pattern '*-linux-x86_64.tar.gz' --output lanlah.tar.gz
+        gh attestation verify lanlah.tar.gz --repo Alyaqdhans/LANlah
+        tar --extract --file lanlah.tar.gz --strip-components 2 --directory "$HOME/bin" --wildcards '*/bin/lanlah'
         echo "$HOME/bin" >> "$GITHUB_PATH"
         "$HOME/bin/lanlah" --version
