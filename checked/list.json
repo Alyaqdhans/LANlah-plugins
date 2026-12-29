@@ -1,21 +1,21 @@
 {
   "id": "list",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Lists",
     "ar": "قوائم"
   },
   "about": {
-    "en": "A list that everybody in the conversation can tick and add to, for shopping, chores or whatever is left to do.",
-    "ar": "قائمة يستطيع كل من في المحادثة التأشير عليها والإضافة إليها، للتسوق أو المهام أو أي شيء بقي إنجازه."
+    "en": "A shared list for shopping, chores or anything else. Everyone in the conversation can tick things off and add more.",
+    "ar": "قائمة مشتركة للتسوق أو المهام أو غيرها. يستطيع كل من في المحادثة أن ينجز بنودها ويضيف إليها."
   },
   "icon": "list-checks",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/list",
-  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
-  "size": 42792,
-  "hash": "e44017fb5b0f379c349f5af8385dbf92d96549e53f45aece1d27a12dc8a06741",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/list",
+  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
+  "size": 42767,
+  "hash": "a218c9ddc69d066f387f82b1f02f5328305aa145e3d3f0710c32da152ee1e953",
   "needs": [
     "write"
   ],
@@ -35,21 +35,21 @@
       "width": 1000,
       "height": 640,
       "about": {
-        "en": "Somebody has the bread already, and somebody else wants a melon",
-        "ar": "أحضر أحدهم الخبز، وآخر يريد بطيخًا"
+        "en": "Someone already has the bread, and someone else wants a melon",
+        "ar": "أحضر أحدهم الخبز، ويريد آخر بطيخة"
       }
     }
   ],
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:01:40+00:00",
-  "checked": "2026-12-29T12:30:17+00:00",
+  "checked": "2026-12-29T14:11:34+00:00",
   "trial": {
-    "plugin": "list@ugojcqno4hossvqcqy7obweoy7f3lvjvpmwvfvv7joxbgbwjoinq",
-    "version": "1.0.0",
+    "plugin": "list@5is67jbiw326i5hddxgr5pv24ee4qp7of36c4yi47q5lkrqhu5mq",
+    "version": "1.0.1",
     "faults": [],
-    "size": 42787,
-    "start": 62,
+    "size": 42773,
+    "start": 54,
     "worked": 0,
     "memory": 1114112,
     "calls": {
@@ -91,6 +91,12 @@
   "wants-more": [],
   "issue": 4,
   "versions": [
+    {
+      "version": "1.0.1",
+      "checked": "2026-12-29T14:11:34+00:00",
+      "size": 42767,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/list"
+    },
     {
       "version": "1.0.0",
       "checked": "2026-12-29T12:30:17+00:00",
