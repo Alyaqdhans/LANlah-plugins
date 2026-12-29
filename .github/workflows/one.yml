@@ -17,6 +17,7 @@ jobs:
     uses: ./.github/workflows/check.yml
     with:
       plugin: ${{ inputs.plugin }}
+      ref: ${{ github.ref_name }}
 
   # Has the key of the list, so it never runs anything that somebody else has written.
   sign:
