@@ -1,21 +1,21 @@
 {
   "id": "clear",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Easy to read",
     "ar": "سهل القراءة"
   },
   "about": {
-    "en": "Black on white, white on black, and letters that nobody mixes up. For weak eyes, bright sunlight and bad screens.",
-    "ar": "أسود على أبيض، وأبيض على أسود، وحروف لاتينية لا يختلط بعضها ببعض. للنظر الضعيف والشمس الساطعة والشاشات الرديئة."
+    "en": "Black on white or white on black, with letters that are easy to tell apart. For poor eyesight, bright sunlight and bad screens.",
+    "ar": "أسود على أبيض أو أبيض على أسود، مع حروف لاتينية يسهل التمييز بينها. لضعف النظر والشمس الساطعة والشاشات الرديئة."
   },
   "icon": "eye",
   "author": "LANlah",
   "license": "GPL-3.0-or-later AND OFL-1.1",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/clear",
-  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
-  "size": 196206,
-  "hash": "dcca5f6e3739d6883ddf5851b15e8a67e21330863a1c8afb0b89f686f4f27040",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/clear",
+  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
+  "size": 196229,
+  "hash": "60ea47192e92fc647a64aee305b9bd991dff5050bcd9c0b97a5ae80ebb8aa1f6",
   "needs": [],
   "web": [],
   "kinds": [
@@ -31,8 +31,8 @@
       "width": 1000,
       "height": 640,
       "about": {
-        "en": "By day",
-        "ar": "نهارًا"
+        "en": "The light theme",
+        "ar": "الوضع الفاتح"
       }
     },
     {
@@ -40,8 +40,8 @@
       "width": 1000,
       "height": 640,
       "about": {
-        "en": "By night",
-        "ar": "ليلًا"
+        "en": "The dark theme",
+        "ar": "الوضع الداكن"
       }
     }
   ],
@@ -65,13 +65,13 @@
   ],
   "known-weaknesses": [],
   "added": "2026-12-29T10:00:44+00:00",
-  "checked": "2026-12-29T12:29:36+00:00",
+  "checked": "2026-12-29T14:09:51+00:00",
   "trial": {
-    "plugin": "clear@s6e7rauwdsbjgrcpublc4hx3oxh7maf6gtirl2c6ekvkycd42y6q",
-    "version": "1.0.0",
+    "plugin": "clear@oq43iouzvyzo75gfkahaxgrqp426rfiwak6eijdop6ryfzhclnya",
+    "version": "1.0.1",
     "faults": [],
-    "size": 196202,
-    "start": 3,
+    "size": 196229,
+    "start": 4,
     "worked": 0,
     "memory": 0,
     "calls": {},
@@ -86,6 +86,12 @@
   "wants-more": [],
   "issue": 1,
   "versions": [
+    {
+      "version": "1.0.1",
+      "checked": "2026-12-29T14:09:51+00:00",
+      "size": 196229,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/clear"
+    },
     {
       "version": "1.0.0",
       "checked": "2026-12-29T12:29:36+00:00",
