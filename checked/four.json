@@ -1,21 +1,21 @@
 {
   "id": "four",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Four in a row",
     "ar": "أربعة في صف"
   },
   "about": {
-    "en": "A game for two in any conversation. Whoever answers first plays, and everybody else watches.",
-    "ar": "لعبة لشخصين في أي محادثة. من يردّ أولًا يلعب، والبقية يشاهدون."
+    "en": "A game for two in any conversation. The first person to answer plays, and everyone else can watch.",
+    "ar": "لعبة لشخصين في أي محادثة. أول من يرد يلعب معك، ويشاهد البقية."
   },
   "icon": "grid-3x3",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/68e3e6c7be5eb7eefbce010dd5a1701462708ece/plugins/four",
-  "commit": "68e3e6c7be5eb7eefbce010dd5a1701462708ece",
-  "size": 33957,
-  "hash": "d6da983ef998d1d6312e8fab10023fbde328db6a3186e618e072831201b426f2",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/four",
+  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
+  "size": 33946,
+  "hash": "4ac46f5130fc6251d626a635b6a0e477461694a00e542bacb1e869a0c6d759ca",
   "needs": [
     "write"
   ],
@@ -42,13 +42,13 @@
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:01:43+00:00",
-  "checked": "2026-12-29T12:30:51+00:00",
+  "checked": "2026-12-29T14:09:53+00:00",
   "trial": {
-    "plugin": "four@mjg7ebdrokgtsfxqxvm5iid5bonjfhpcleimcsnughko35dpqtkq",
-    "version": "1.0.0",
+    "plugin": "four@smma5p7lmahc476vfqanufix6um747dns5jxhv46qxdghlfx6dfq",
+    "version": "1.0.1",
     "faults": [],
-    "size": 33953,
-    "start": 33,
+    "size": 33950,
+    "start": 37,
     "worked": 0,
     "memory": 1114112,
     "calls": {
@@ -66,8 +66,8 @@
     },
     "voices": {},
     "deeds": [
-      "sent a card, and for all others: 🔴 Who plays four in a row with me?",
-      "sent a card, and for all others: 🔴 Who plays four in a row with me?",
+      "sent a card, and for all others: 🔴 Who wants to play four in a row?",
+      "sent a card, and for all others: 🔴 Who wants to play four in a row?",
       "did something with a card",
       "did something with a card"
     ]
@@ -75,6 +75,12 @@
   "wants-more": [],
   "issue": 5,
   "versions": [
+    {
+      "version": "1.0.1",
+      "checked": "2026-12-29T14:09:53+00:00",
+      "size": 33946,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/four"
+    },
     {
       "version": "1.0.0",
       "checked": "2026-12-29T12:30:51+00:00",
