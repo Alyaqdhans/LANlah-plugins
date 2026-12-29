@@ -12,10 +12,10 @@
   "icon": "mic",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/0dfff6f0707b7f566284e407998f72074015af53/plugins/voices",
-  "commit": "0dfff6f0707b7f566284e407998f72074015af53",
-  "size": 36779,
-  "hash": "7af9b8a5550370586ada095326c1b5e8360cd3c3258b9a4b211beed486dc9d81",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/fef63437d6e6174dc09abc5231702c65d8f3e6e1/plugins/voices",
+  "commit": "fef63437d6e6174dc09abc5231702c65d8f3e6e1",
+  "size": 36866,
+  "hash": "a39abe835e9b65c112d26dd1f6b0b9d4561848588cfd4bf04fa6c4d40a22d842",
   "needs": [
     "own-voice"
   ],
@@ -26,14 +26,26 @@
   "has-code": true,
   "is-pinned": true,
   "unreadable": [],
+  "pictures": [
+    {
+      "file": "voices-1.webp",
+      "width": 1000,
+      "height": 640,
+      "about": {
+        "en": "Choose one, and try it with your microphone",
+        "ar": "اختر واحدًا وجرّبه بالميكروفون"
+      }
+    }
+  ],
+  "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:03:54+00:00",
-  "checked": "2026-12-29T10:03:54+00:00",
+  "checked": "2026-12-29T12:33:25+00:00",
   "trial": {
-    "plugin": "voices@cx2gyjuf3uz253cny6x7a66ygs2ky4vohm7tohqfqrvj4jeozvza",
+    "plugin": "voices@xalo5zm4tmgv6ne2m27aifjmj2nywx4sl6ga7mygj7n36gnork7q",
     "version": "1.0.0",
     "faults": [],
-    "size": 36782,
+    "size": 36865,
     "start": 2,
     "worked": 0,
     "memory": 0,
@@ -46,13 +58,22 @@
     "servers": [],
     "drawn": {},
     "voices": {
-      "deep": 0.001859458,
-      "hall": 0.0006180045,
-      "high": 0.001693253,
-      "radio": 0.0014918715,
-      "robot": 0.00081356
+      "deep": 0.0011357676,
+      "hall": 0.0004955875,
+      "high": 0.0011560025,
+      "radio": 0.001201852,
+      "robot": 0.0006377465
     },
     "deeds": []
   },
-  "issue": 9
+  "wants-more": [],
+  "issue": 9,
+  "versions": [
+    {
+      "version": "1.0.0",
+      "checked": "2026-12-29T12:33:25+00:00",
+      "size": 36866,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/fef63437d6e6174dc09abc5231702c65d8f3e6e1/plugins/voices"
+    }
+  ]
 }
