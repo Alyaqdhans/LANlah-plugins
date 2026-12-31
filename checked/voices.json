@@ -1,6 +1,6 @@
 {
   "id": "voices",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Voice changer",
     "ar": "مغيّر الصوت"
@@ -12,10 +12,10 @@
   "icon": "mic",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/voices",
-  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
-  "size": 36833,
-  "hash": "f75c0abd9671f296971b35f449927a99ea36c31b4ff19a1632ef421074fb3ec1",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/voices",
+  "commit": "91fb836bc494463667cfd2eb0e4235fdfe239e24",
+  "size": 36828,
+  "hash": "7cf312548e59d6f2e82e865bfa56e2a6d4daa2473c49cb2df9ae1a432ff5ca1a",
   "needs": [
     "own-voice"
   ],
@@ -40,12 +40,12 @@
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:03:54+00:00",
-  "checked": "2026-12-29T14:12:17+00:00",
+  "checked": "2026-12-31T20:03:20+00:00",
   "trial": {
-    "plugin": "voices@ueo6fhjd6idqtjrthqt73g5mpbktlnzjlbay5vi476to3fasq5na",
-    "version": "1.0.1",
+    "plugin": "voices@kwxcsdvqsk6yblvheq7lpgjwnizjnjxa4r7y5l7kip7kro5qwgza",
+    "version": "1.0.2",
     "faults": [],
-    "size": 36834,
+    "size": 36831,
     "start": 2,
     "worked": 0,
     "memory": 0,
@@ -58,17 +58,23 @@
     "servers": [],
     "drawn": {},
     "voices": {
-      "deep": 0.001138032,
-      "hall": 0.000441075,
-      "high": 0.0011917665,
-      "radio": 0.0012949985,
-      "robot": 0.000696126
+      "deep": 0.0018849645,
+      "hall": 0.000626865,
+      "high": 0.0016891055,
+      "radio": 0.0014941875,
+      "robot": 0.000852014
     },
     "deeds": []
   },
   "wants-more": [],
   "issue": 9,
   "versions": [
+    {
+      "version": "1.0.2",
+      "checked": "2026-12-31T20:03:20+00:00",
+      "size": 36828,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/voices"
+    },
     {
       "version": "1.0.1",
       "checked": "2026-12-29T14:12:17+00:00",
