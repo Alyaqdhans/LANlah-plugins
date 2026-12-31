@@ -1,6 +1,6 @@
 {
   "id": "reminder",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Reminder",
     "ar": "تذكير"
@@ -12,10 +12,10 @@
   "icon": "alarm-clock",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/reminder",
-  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
-  "size": 43760,
-  "hash": "16d5ed2a4694fdd85d46797cdd55597f346f5e3f3e8cd9d5743d1e4d69e5ad33",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/reminder",
+  "commit": "91fb836bc494463667cfd2eb0e4235fdfe239e24",
+  "size": 43757,
+  "hash": "ad45868d8e2b8ceed6a4a3a2e9b66b48ec4ea83a9c7e6c47abaeaed043176cd8",
   "needs": [
     "notify"
   ],
@@ -42,13 +42,13 @@
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:01:16+00:00",
-  "checked": "2026-12-29T14:09:38+00:00",
+  "checked": "2026-12-31T20:00:56+00:00",
   "trial": {
-    "plugin": "reminder@7fknlcpcuuo5vbzo5oicyhdyvmngwop24klczw4taqprcuyeirdq",
-    "version": "1.0.1",
+    "plugin": "reminder@dtic5pxqem7acukzo2guf4iztslxyqrngabl2virjgus2zuyywaa",
+    "version": "1.0.2",
     "faults": [],
-    "size": 43758,
-    "start": 230,
+    "size": 43757,
+    "start": 216,
     "worked": 0,
     "memory": 1114112,
     "calls": {
@@ -83,6 +83,12 @@
   "wants-more": [],
   "issue": 3,
   "versions": [
+    {
+      "version": "1.0.2",
+      "checked": "2026-12-31T20:00:56+00:00",
+      "size": 43757,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/reminder"
+    },
     {
       "version": "1.0.1",
       "checked": "2026-12-29T14:09:38+00:00",
