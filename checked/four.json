@@ -1,6 +1,6 @@
 {
   "id": "four",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Four in a row",
     "ar": "أربعة في صف"
@@ -12,10 +12,10 @@
   "icon": "grid-3x3",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/four",
-  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
-  "size": 33946,
-  "hash": "4ac46f5130fc6251d626a635b6a0e477461694a00e542bacb1e869a0c6d759ca",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/four",
+  "commit": "91fb836bc494463667cfd2eb0e4235fdfe239e24",
+  "size": 33950,
+  "hash": "50583341e506004258a56e20c83e97d36e06d04aacd796d24769ccc37bfc7542",
   "needs": [
     "write"
   ],
@@ -42,13 +42,13 @@
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:01:43+00:00",
-  "checked": "2026-12-29T14:09:53+00:00",
+  "checked": "2026-12-31T20:00:30+00:00",
   "trial": {
-    "plugin": "four@smma5p7lmahc476vfqanufix6um747dns5jxhv46qxdghlfx6dfq",
-    "version": "1.0.1",
+    "plugin": "four@tysxef27bbymeembi3gb7xrz4bplio4fbeqlgg6kyvtt7fyvvoqa",
+    "version": "1.0.2",
     "faults": [],
-    "size": 33950,
-    "start": 37,
+    "size": 33945,
+    "start": 58,
     "worked": 0,
     "memory": 1114112,
     "calls": {
@@ -75,6 +75,12 @@
   "wants-more": [],
   "issue": 5,
   "versions": [
+    {
+      "version": "1.0.2",
+      "checked": "2026-12-31T20:00:30+00:00",
+      "size": 33950,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/four"
+    },
     {
       "version": "1.0.1",
       "checked": "2026-12-29T14:09:53+00:00",
