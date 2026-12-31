@@ -1,6 +1,6 @@
 {
   "id": "shortcuts",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Text shortcuts",
     "ar": "اختصارات النص"
@@ -12,10 +12,10 @@
   "icon": "zap",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/shortcuts",
-  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
-  "size": 40063,
-  "hash": "0a3c14956bd5d9502889a7d075020df66d6f3fcbe0038fa895b68e7d5f405204",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/shortcuts",
+  "commit": "91fb836bc494463667cfd2eb0e4235fdfe239e24",
+  "size": 40061,
+  "hash": "468035344b08464211c0ed801b0a26ad4b41f5b743f7976a2b3b74c58ee320f8",
   "needs": [
     "change-sent"
   ],
@@ -38,13 +38,13 @@
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:03:24+00:00",
-  "checked": "2026-12-29T14:12:15+00:00",
+  "checked": "2026-12-31T20:03:49+00:00",
   "trial": {
-    "plugin": "shortcuts@yqyjeodd7tbeys72gdsvlvad74d2uezohpac5ur6to4xlsiqzcfq",
-    "version": "1.0.1",
+    "plugin": "shortcuts@aa5emnuslytd746lozwvvlmjbjp5tdtifg6awkbnxhpx6sbz2lta",
+    "version": "1.0.2",
     "faults": [],
-    "size": 40067,
-    "start": 58,
+    "size": 40063,
+    "start": 44,
     "worked": 0,
     "memory": 1114112,
     "calls": {
@@ -70,6 +70,12 @@
   "wants-more": [],
   "issue": 8,
   "versions": [
+    {
+      "version": "1.0.2",
+      "checked": "2026-12-31T20:03:49+00:00",
+      "size": 40061,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/shortcuts"
+    },
     {
       "version": "1.0.1",
       "checked": "2026-12-29T14:12:15+00:00",
