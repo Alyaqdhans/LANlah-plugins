@@ -1,6 +1,6 @@
 {
   "id": "dice",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Dice",
     "ar": "نرد"
@@ -12,10 +12,10 @@
   "icon": "dices",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/b85a089642725b78d2eb05ca861e4ffa4509c68a/plugins/dice",
-  "commit": "b85a089642725b78d2eb05ca861e4ffa4509c68a",
-  "size": 47800,
-  "hash": "95460ee3dc7e1bf8cca8f5177ab4a2bd295b3751a87702e37c7bdf574b2f5099",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/dice",
+  "commit": "91fb836bc494463667cfd2eb0e4235fdfe239e24",
+  "size": 47804,
+  "hash": "711c6e37a7053a45adff2b2011dc09b2a1ca5c92808a72a69d222e34f95ec7a1",
   "needs": [
     "write"
   ],
@@ -43,13 +43,13 @@
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:01:49+00:00",
-  "checked": "2026-12-29T18:01:15+00:00",
+  "checked": "2026-12-31T20:01:01+00:00",
   "trial": {
-    "plugin": "dice@ubah7v6rfz5ublfmlf22wmh7rhc4vfwrfdk7vifjqq4mbgy6afia",
-    "version": "1.0.1",
+    "plugin": "dice@rzhvkcn2yqntanqd5ioc2zcjhkvbhpzqx27fajof2rlznna4m6vq",
+    "version": "1.0.2",
     "faults": [],
-    "size": 47802,
-    "start": 59,
+    "size": 47807,
+    "start": 45,
     "worked": 1,
     "memory": 1114112,
     "calls": {
@@ -74,9 +74,9 @@
     "voices": {},
     "deeds": [
       "opened the panel cup",
-      "sent a card, and for all others: 🎲 2d6: 6 + 4 = 10",
+      "sent a card, and for all others: 🎲 2d6: 6 + 3 = 9",
       "opened the panel cup",
-      "sent a card, and for all others: 🎲 2d4: 3 + 1 = 4",
+      "sent a card, and for all others: 🎲 2d4: 2 + 4 = 6",
       "did something with a card",
       "did something with a card"
     ]
@@ -84,6 +84,12 @@
   "wants-more": [],
   "issue": 6,
   "versions": [
+    {
+      "version": "1.0.2",
+      "checked": "2026-12-31T20:01:01+00:00",
+      "size": 47804,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/dice"
+    },
     {
       "version": "1.0.1",
       "checked": "2026-12-29T18:01:15+00:00",
