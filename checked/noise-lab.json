@@ -1,6 +1,6 @@
 {
   "id": "noise-lab",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Noise lab",
     "ar": "مختبر الضجيج"
@@ -12,10 +12,10 @@
   "icon": "audio-lines",
   "author": "LANlah",
   "license": "GPL-3.0-or-later",
-  "source": "https://github.com/Alyaqdhans/LANlah/tree/46d4000980c37a38b2ab2cda02a58800c8d22806/plugins/noise-lab",
-  "commit": "46d4000980c37a38b2ab2cda02a58800c8d22806",
-  "size": 245314,
-  "hash": "32ab3388db1ba738bbbccc7d302d532ee29a77928f68c9a3bc2275dff67a0def",
+  "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/noise-lab",
+  "commit": "91fb836bc494463667cfd2eb0e4235fdfe239e24",
+  "size": 245317,
+  "hash": "7fa6a08898698bb942cf0c0485404d74a9cfccbaa71415618f9cf823ceaf9a0f",
   "needs": [
     "own-voice"
   ],
@@ -40,13 +40,13 @@
   "palettes": [],
   "known-weaknesses": [],
   "added": "2026-12-29T10:02:03+00:00",
-  "checked": "2026-12-29T14:09:59+00:00",
+  "checked": "2026-12-31T20:00:47+00:00",
   "trial": {
-    "plugin": "noise-lab@l5ofo3dr6yudfb3zratyju62alfuqriskqyhfzakewumhitqnpoa",
-    "version": "1.0.1",
+    "plugin": "noise-lab@d73wh2e7iyrvwclu2cbginc6soc6mfkwf2qzsd3cygw323ilxl7a",
+    "version": "1.0.2",
     "faults": [],
-    "size": 245320,
-    "start": 238,
+    "size": 245309,
+    "start": 214,
     "worked": 0,
     "memory": 1179648,
     "calls": {
@@ -65,14 +65,20 @@
       "strength": 1
     },
     "voices": {
-      "gentle": 0.009354662,
-      "rnnoise": 0.009273334
+      "gentle": 0.009630435,
+      "rnnoise": 0.009598998
     },
     "deeds": []
   },
   "wants-more": [],
   "issue": 7,
   "versions": [
+    {
+      "version": "1.0.2",
+      "checked": "2026-12-31T20:00:47+00:00",
+      "size": 245317,
+      "source": "https://github.com/Alyaqdhans/LANlah/tree/91fb836bc494463667cfd2eb0e4235fdfe239e24/plugins/noise-lab"
+    },
     {
       "version": "1.0.1",
       "checked": "2026-12-29T14:09:59+00:00",
